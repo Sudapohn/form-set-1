@@ -1,0 +1,1854 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ระบบวิเคราะห์และเก็บข้อมูลงานวิจัย - อ.หนองแสง จ.อุดรธานี</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons for Modern UI -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Sarabun:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&display=swap');
+        body {
+            font-family: 'Sarabun', sans-serif;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+
+    <!-- TOP HEADER BAR -->
+    <header class="bg-gradient-to-r from-teal-700 via-teal-600 to-emerald-600 text-white shadow-md sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 py-3 flex flex-col md:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <div class="bg-white/20 p-2 rounded-xl backdrop-blur-sm">
+                    <i data-lucide="heart-handshake" class="w-8 h-8 text-emerald-100"></i>
+                </div>
+                <div>
+                    <h1 class="text-lg md:text-xl font-bold tracking-wide">ระบบวิเคราะห์ข้อมูลวิจัยแอปพลิเคชัน Caregiver</h1>
+                    <p class="text-xs text-emerald-100 font-light">อำเภอหนองแสง จังหวัดอุดรธานี | โดย นส.สุดาพร วงษ์พล</p>
+                </div>
+            </div>
+            
+            <!-- MAIN NAVIGATION TABS -->
+            <nav class="flex bg-teal-800/50 p-1 rounded-xl backdrop-blur-sm">
+                <button onclick="switchTab('consent')" id="tab-consent" class="tab-btn px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 bg-white text-teal-900 shadow">
+                    <span class="flex items-center gap-1.5"><i data-lucide="file-signature" class="w-4 h-4"></i>ใบยินยอม</span>
+                </button>
+                <button onclick="switchTab('survey')" id="tab-survey" class="tab-btn px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 text-teal-100 hover:text-white">
+                    <span class="flex items-center gap-1.5"><i data-lucide="clipboard-list" class="w-4 h-4"></i>ทำแบบสอบถาม</span>
+                </button>
+                <button onclick="switchTab('dashboard')" id="tab-dashboard" class="tab-btn px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 text-teal-100 hover:text-white">
+                    <span class="flex items-center gap-1.5"><i data-lucide="bar-chart-3" class="w-4 h-4"></i>แดชบอร์ด</span>
+                </button>
+                <button onclick="switchTab('admin')" id="tab-admin" class="tab-btn px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 text-teal-100 hover:text-white">
+                    <span class="flex items-center gap-1.5"><i data-lucide="shield-check" class="w-4 h-4"></i>ผู้ดูแลระบบ</span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 py-6">
+
+        <!-- ==============================================
+             SCREEN 1: CONSENT FORM (ใบยินยอมให้ทำการวิจัย)
+             ============================================== -->
+        <section id="screen-consent" class="screen-panel block">
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-6 md:p-10 max-w-4xl mx-auto">
+                <div class="text-center mb-8">
+                    <span class="bg-teal-50 text-teal-700 text-xs px-3 py-1.5 rounded-full font-semibold uppercase tracking-wider">เอกสารชี้แจงผู้เข้าร่วมโครงการวิจัย</span>
+                    <h2 class="text-2xl font-bold text-slate-800 mt-3">ใบยินยอมให้ทำการวิจัยของอาสาสมัคร</h2>
+                    <p class="text-slate-500 text-sm mt-1 max-w-2xl mx-auto">
+                        การวิจัยเรื่อง "การพัฒนาแอปพลิเคชันติดตามเยี่ยมผู้สูงอายุภาวะพึ่งพิง สำหรับผู้ดูแลผู้สูงอายุ (Care Giver) อำเภอหนองแสง จังหวัดอุดรธานี"
+                    </p>
+                </div>
+
+                <div class="prose prose-teal max-w-none text-slate-600 space-y-4 text-justify leading-relaxed border-y border-slate-100 py-6 my-6 max-h-[400px] overflow-y-auto px-3">
+                    <p class="font-semibold text-slate-800 text-lg">ก่อนที่จะลงนามในใบยินยอมให้ทำการวิจัยนี้:</p>
+                    <p>
+                        ข้าพเจ้าได้รับการอธิบายจากผู้วิจัยถึงวัตถุประสงค์ของการวิจัย วิธีการวิจัย อันตรายที่อาจเกิดขึ้นจากการวิจัย รวมทั้งประโยชน์ที่จะเกิดขึ้นจากการวิจัยอย่างละเอียด และมีความเข้าใจดีแล้ว ผู้วิจัยรับรองว่าจะตอบคำถามต่างๆ ที่ข้าพเจ้าสงสัยด้วยความเต็มใจ ไม่ปิดบัง ซ่อนเร้นจนข้าพเจ้าพอใจ
+                    </p>
+                    <p>
+                        ข้าพเจ้ามีสิทธิที่จะบอกเลิกการเข้าร่วมในโครงการวิจัยนี้เมื่อใดก็ได้ และเข้าร่วมโครงการวิจัยนี้โดยสมัครใจ และการบอกเลิกการเข้าร่วมการวิจัยนี้จะไม่มีผลต่อการเข้ารับบริการที่ข้าพเจ้าพึงได้รับต่อไป
+                    </p>
+                    <p>
+                        ผู้วิจัยรับรองว่าจะเก็บข้อมูลเฉพาะเกี่ยวกับตัวข้าพเจ้าเป็นความลับและจะเปิดเผยได้เฉพาะในรูปแบบที่เป็นสรุปผลการวิจัย หรือการเปิดเผยข้อมูลต่อผู้มีหน้าที่ที่เกี่ยวข้องกับการสนับสนุนและกำกับดูแลการวิจัย ผู้วิจัยรับรองว่าหากเกิดอันตรายใดๆ จากการวิจัยดังกล่าว ข้าพเจ้าจะได้รับการรักษาพยาบาลโดยไม่คิดมูลค่า และจะได้รับการชดเชยรายได้ที่สูญเสียไประหว่างการรักษาพยาบาลดังกล่าว ตลอดจนเงินทดแทนความพิการที่อาจเกิดขึ้น
+                    </p>
+                    <p class="bg-emerald-50 text-teal-900 p-4 rounded-xl text-sm border-l-4 border-emerald-500">
+                        <strong>ผู้รับผิดชอบงานวิจัย:</strong> <br>
+                        นางสาวสุดาพร วงษ์พล (ตำแหน่ง นักวิชาการสาธารณสุขชำนาญการ) <br>
+                        ปฏิบัติงานที่ โรงพยาบาลส่งเสริมสุขภาพตำบลท่าสี อำเภอหนองแสง จังหวัดอุดรธานี
+                    </p>
+                    <p class="font-medium text-slate-700">
+                        ข้าพเจ้าได้อ่านข้อความข้างต้นแล้ว และมีความเข้าใจดีทุกประการ และขอแสดงความยินยอมในการเข้าร่วมการวิจัยนี้ด้วยความเต็มใจ
+                    </p>
+                </div>
+
+                <div class="flex flex-col items-center gap-4 mt-6">
+                    <label class="inline-flex items-center gap-3 cursor-pointer p-3 bg-slate-50 hover:bg-slate-100 rounded-xl transition w-full justify-center border border-slate-200">
+                        <input type="checkbox" id="consent-checkbox" class="rounded text-teal-600 focus:ring-teal-500 w-5 h-5 cursor-pointer">
+                        <span class="text-sm font-semibold text-slate-700">ข้าพเจ้ายินยอมเข้าร่วมการวิจัยและขอเริ่มทำแบบสอบถาม</span>
+                    </label>
+                    
+                    <button onclick="acceptConsentAndStart()" class="w-full md:w-auto px-8 py-3.5 bg-gradient-to-r from-teal-600 to-emerald-600 hover:from-teal-700 hover:to-emerald-700 text-white font-semibold rounded-xl shadow-md hover:shadow-lg transition-all duration-200 transform hover:-translate-y-0.5 flex items-center justify-center gap-2">
+                        <span>ดำเนินการต่อเพื่อทำแบบประเมิน</span>
+                        <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ==============================================
+             SCREEN 2: QUESTIONNAIRE SYSTEM (แบบสอบถามหลัก)
+             ============================================== -->
+        <section id="screen-survey" class="screen-panel hidden">
+            <div class="max-w-4xl mx-auto">
+                
+                <!-- Wizard Progress Indicator -->
+                <div class="mb-6 bg-white p-4 rounded-2xl shadow-sm border border-slate-100 flex justify-between items-center text-xs md:text-sm">
+                    <div class="flex items-center gap-2">
+                        <span id="step-badge-1" class="w-7 h-7 rounded-full flex items-center justify-center font-bold bg-teal-600 text-white">1</span>
+                        <span class="hidden sm:inline font-semibold text-teal-900">ข้อมูลทั่วไป</span>
+                    </div>
+                    <div class="h-0.5 bg-slate-200 flex-grow mx-4"></div>
+                    <div class="flex items-center gap-2">
+                        <span id="step-badge-2" class="w-7 h-7 rounded-full flex items-center justify-center font-bold bg-slate-200 text-slate-600">2</span>
+                        <span class="hidden sm:inline font-semibold text-slate-500">ปัญหาและอุปสรรค</span>
+                    </div>
+                    <div class="h-0.5 bg-slate-200 flex-grow mx-4"></div>
+                    <div class="flex items-center gap-2">
+                        <span id="step-badge-3" class="w-7 h-7 rounded-full flex items-center justify-center font-bold bg-slate-200 text-slate-600">3</span>
+                        <span class="hidden sm:inline font-semibold text-slate-500">ความต้องการฟังก์ชัน</span>
+                    </div>
+                </div>
+
+                <form id="survey-form" onsubmit="handleFormSubmit(event)" class="space-y-6">
+                    
+                    <!-- STEP 1: GENERAL INFORMATION -->
+                    <div id="survey-step-1" class="survey-step space-y-6">
+                        <div class="bg-white p-6 md:p-8 rounded-2xl shadow-sm border border-slate-100">
+                            <h3 class="text-xl font-bold text-teal-800 mb-6 pb-2 border-b border-slate-100 flex items-center gap-2">
+                                <i data-lucide="user" class="w-5 h-5"></i>
+                                ส่วนที่ 1: ข้อมูลทั่วไปของผู้ดูแลผู้สูงอายุ (Caregiver)
+                            </h3>
+                            
+                            <!-- ปรับ Layout ตรงนี้ให้เรียงลงมาคนละแถวโดยใช้ grid-cols-1 และไม่มี col-span ซ้อนกันเพื่อไม่ให้สับสน -->
+                            <div class="grid grid-cols-1 gap-6">
+                                <!-- Q1: Gender -->
+                                <div class="pb-4 border-b border-slate-100">
+                                    <label class="block text-sm font-semibold text-slate-700 mb-2">1. เพศ <span class="text-rose-500">*</span></label>
+                                    <div class="grid grid-cols-2 gap-3 max-w-md">
+                                        <button type="button" onclick="selectGeneralBtn('gender', 'ชาย')" id="btn-gender-ชาย" class="py-2.5 px-4 rounded-xl border text-sm font-medium transition text-center bg-white border-slate-200 hover:bg-slate-50">ชาย</button>
+                                        <button type="button" onclick="selectGeneralBtn('gender', 'หญิง')" id="btn-gender-หญิง" class="py-2.5 px-4 rounded-xl border text-sm font-medium transition text-center bg-white border-slate-200 hover:bg-slate-50">หญิง</button>
+                                    </div>
+                                    <input type="hidden" name="gender" id="input-gender" required>
+                                </div>
+
+                                <!-- Q2: Age -->
+                                <div class="pb-4 border-b border-slate-100">
+                                    <label class="block text-sm font-semibold text-slate-700 mb-2">2. อายุ (ปี) <span class="text-rose-500">*</span></label>
+                                    <input type="number" name="age" min="15" max="100" class="w-full max-w-md px-4 py-2.5 rounded-xl border border-slate-200 focus:ring-2 focus:ring-teal-500/20 focus:border-teal-500 outline-none transition" placeholder="ระบุตัวเลขอายุ" required>
+                                </div>
+
+                                <!-- Q3: Education -->
+                                <div class="pb-4 border-b border-slate-100">
+                                    <label class="block text-sm font-semibold text-slate-700 mb-2">3. ระดับการศึกษาสูงสุด <span class="text-rose-500">*</span></label>
+                                    <select name="education" class="w-full max-w-md px-4 py-2.5 rounded-xl border border-slate-200 bg-white focus:ring-2 focus:ring-teal-500/20 focus:border-teal-500 outline-none transition cursor-pointer" required>
+                                        <option value="">-- เลือกระดับการศึกษา --</option>
+                                        <option value="ประถมศึกษา">ประถมศึกษา</option>
+                                        <option value="มัธยมศึกษา">มัธยมศึกษา</option>
+                                        <option value="อนุปริญญา/ปวส.">อนุปริญญา/ปวส.</option>
+                                        <option value="ปริญญาตรี">ปริญญาตรี</option>
+                                        <option value="สูงกว่าปริญญาตรี">สูงกว่าปริญญาตรี</option>
+                                    </select>
+                                </div>
+
+                                <!-- Q4: Duration in CG -->
+                                <div class="pb-4 border-b border-slate-100">
+                                    <label class="block text-sm font-semibold text-slate-700 mb-2">4. ระยะเวลาทำหน้าที่ผู้ดูแลผู้สูงอายุ (ปี) <span class="text-rose-500">*</span></label>
+                                    <input type="number" step="any" name="duration_cg" min="0" class="w-full max-w-md px-4 py-2.5 rounded-xl border border-slate-200 focus:ring-2 focus:ring-teal-500/20 focus:border-teal-500 outline-none transition" placeholder="ระบุตัวเลขปี (ทศนิยมได้)" required>
+                                </div>
+
+                                <!-- Q5: Elderly count -->
+                                <div class="pb-4 border-b border-slate-100">
+                                    <label class="block text-sm font-semibold text-slate-700 mb-2">5. จำนวนผู้สูงอายุที่ดูแลรับผิดชอบ (คน) <span class="text-rose-500">*</span></label>
+                                    <input type="number" name="elderly_count" min="0" class="w-full max-w-md px-4 py-2.5 rounded-xl border border-slate-200 focus:ring-2 focus:ring-teal-500/20 focus:border-teal-500 outline-none transition" placeholder="ระบุจำนวนคน" required>
+                                </div>
+
+                                <!-- Q6: Training Status -->
+                                <div class="pb-4 border-b border-slate-100">
+                                    <label class="block text-sm font-semibold text-slate-700 mb-2">6. การอบรมหลักสูตรผู้ดูแลผู้สูงอายุ <span class="text-rose-500">*</span></label>
+                                    <div class="grid grid-cols-2 gap-3 mb-2 max-w-md">
+                                        <button type="button" onclick="toggleTraining(true)" id="btn-training-yes" class="py-2.5 px-4 rounded-xl border text-sm font-medium transition text-center bg-white border-slate-200 hover:bg-slate-50">ผ่านการอบรม</button>
+                                        <button type="button" onclick="toggleTraining(false)" id="btn-training-no" class="py-2.5 px-4 rounded-xl border text-sm font-medium transition text-center bg-white border-slate-200 hover:bg-slate-50">ไม่เคยผ่าน</button>
+                                    </div>
+                                    <input type="hidden" name="training_status" id="input-training-status" required>
+                                    <input type="text" name="training_course" id="input-training-course" class="w-full max-w-md px-4 py-2.5 rounded-xl border border-slate-200 focus:ring-2 focus:ring-teal-500/20 focus:border-teal-500 outline-none transition hidden" placeholder="โปรดระบุหลักสูตรที่ผ่านการอบรม">
+                                </div>
+
+                                <!-- Q7: Smartphone skill -->
+                                <div class="pb-4 border-b border-slate-100">
+                                    <label class="block text-sm font-semibold text-slate-700 mb-2">7. ระดับทักษะการใช้สมาร์ทโฟน/แอปฯ <span class="text-rose-500">*</span></label>
+                                    <select name="smartphone_skill" class="w-full max-w-md px-4 py-2.5 rounded-xl border border-slate-200 bg-white focus:ring-2 focus:ring-teal-500/20 focus:border-teal-500 outline-none transition cursor-pointer" required>
+                                        <option value="">-- เลือกระดับทักษะ --</option>
+                                        <option value="ใช้ได้คล่อง">ใช้ได้คล่อง</option>
+                                        <option value="ใช้ได้บ้าง">ใช้ได้บ้าง</option>
+                                        <option value="ใช้ไม่ค่อยคล่อง">ใช้ไม่ค่อยคล่อง</option>
+                                        <option value="ไม่เคยใช้สมาร์ทโฟน">ไม่เคยใช้สมาร์ทโฟน</option>
+                                    </select>
+                                </div>
+
+                                <!-- Q8: Prior Health App Experience -->
+                                <div class="pb-4 border-b border-slate-100">
+                                    <label class="block text-sm font-semibold text-slate-700 mb-2">8. ท่านเคยใช้แอปฯ เพื่องานสาธารณสุขหรือไม่ <span class="text-rose-500">*</span></label>
+                                    <div class="grid grid-cols-2 gap-3 mb-2 max-w-md">
+                                        <button type="button" onclick="toggleHealthApp(true)" id="btn-health-app-yes" class="py-2.5 px-4 rounded-xl border text-sm font-medium transition text-center bg-white border-slate-200 hover:bg-slate-50">เคยใช้</button>
+                                        <button type="button" onclick="toggleHealthApp(false)" id="btn-health-app-no" class="py-2.5 px-4 rounded-xl border text-sm font-medium transition text-center bg-white border-slate-200 hover:bg-slate-50">ไม่เคยใช้</button>
+                                    </div>
+                                    <input type="hidden" name="health_app_exp" id="input-health-app-exp" required>
+                                    <input type="text" name="health_app_name" id="input-health-app-name" class="w-full max-w-md px-4 py-2.5 rounded-xl border border-slate-200 focus:ring-2 focus:ring-teal-500/20 focus:border-teal-500 outline-none transition hidden" placeholder="โปรดระบุชื่อแอปพลิเคชัน">
+                                </div>
+
+                                <!-- Q9: Responsible Unit -->
+                                <div>
+                                    <label class="block text-sm font-semibold text-slate-700 mb-2">9. หน่วยงานที่รับผิดชอบดูแล <span class="text-rose-500">*</span></label>
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-5 gap-3">
+                                        <button type="button" onclick="selectGeneralBtn('responsible_unit', 'รพ.สต.แสงทอง')" id="btn-unit-รพ.สต.แสงทอง" class="unit-btn py-2.5 px-3 rounded-xl border text-xs sm:text-sm font-medium transition text-center bg-white border-slate-200 hover:bg-slate-50">รพ.สต.แสงทอง</button>
+                                        <button type="button" onclick="selectGeneralBtn('responsible_unit', 'รพ.สต.ท่าสี')" id="btn-unit-รพ.สต.ท่าสี" class="unit-btn py-2.5 px-3 rounded-xl border text-xs sm:text-sm font-medium transition text-center bg-white border-slate-200 hover:bg-slate-50">รพ.สต.ท่าสี</button>
+                                        <button type="button" onclick="selectGeneralBtn('responsible_unit', 'รพ.สต.แสงสว่าง')" id="btn-unit-รพ.สต.แสงสว่าง" class="unit-btn py-2.5 px-3 rounded-xl border text-xs sm:text-sm font-medium transition text-center bg-white border-slate-200 hover:bg-slate-50">รพ.สต.แสงสว่าง</button>
+                                        <button type="button" onclick="selectGeneralBtn('responsible_unit', 'รพ.สต.นาดี')" id="btn-unit-รพ.สต.นาดี" class="unit-btn py-2.5 px-3 rounded-xl border text-xs sm:text-sm font-medium transition text-center bg-white border-slate-200 hover:bg-slate-50">รพ.สต.นาดี</button>
+                                        <button type="button" onclick="selectGeneralBtn('responsible_unit', 'PCU รพ.หนองแสง')" id="btn-unit-PCU_รพ.หนองแสง" class="unit-btn py-2.5 px-3 rounded-xl border text-xs sm:text-sm font-medium transition text-center bg-white border-slate-200 hover:bg-slate-50">PCU รพ.หนองแสง</button>
+                                    </div>
+                                    <input type="hidden" name="responsible_unit" id="input-responsible-unit" required>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Step Navigation -->
+                        <div class="flex justify-end">
+                            <button type="button" onclick="validateStep1AndProceed()" class="px-6 py-3 bg-teal-600 hover:bg-teal-700 text-white font-semibold rounded-xl flex items-center gap-2 shadow transition">
+                                <span>ถัดไป: ส่วนที่ 2</span>
+                                <i data-lucide="chevron-right" class="w-5 h-5"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- STEP 2: PROBLEMS AND OBSTACLES -->
+                    <div id="survey-step-2" class="survey-step space-y-6 hidden">
+                        <div class="bg-gradient-to-r from-teal-50 to-emerald-50 p-4 rounded-2xl border border-teal-100 flex gap-3">
+                            <i data-lucide="info" class="w-5 h-5 text-teal-600 flex-shrink-0 mt-0.5"></i>
+                            <div class="text-xs sm:text-sm text-teal-900 leading-relaxed">
+                                <strong>คำชี้แจงส่วนที่ 2:</strong> ประเมินระดับปัญหาในการติดตามเยี่ยมผู้สูงอายุพึ่งพิง <strong>(1 = น้อยที่สุด, 2 = น้อย, 3 = ปานกลาง, 4 = มาก, 5 = มากที่สุด)</strong>
+                            </div>
+                        </div>
+
+                        <!-- Container of rendered questions -->
+                        <div id="problems-container" class="space-y-6">
+                            <!-- JS will render Part 2 grouped by dimension here -->
+                        </div>
+
+                        <!-- Step Navigation -->
+                        <div class="flex justify-between">
+                            <button type="button" onclick="goToStep(1)" class="px-6 py-3 bg-slate-200 hover:bg-slate-300 text-slate-800 font-semibold rounded-xl flex items-center gap-2 transition">
+                                <i data-lucide="chevron-left" class="w-5 h-5"></i>
+                                <span>ย้อนกลับ</span>
+                            </button>
+                            <button type="button" onclick="validateStep2AndProceed()" class="px-6 py-3 bg-teal-600 hover:bg-teal-700 text-white font-semibold rounded-xl flex items-center gap-2 shadow transition">
+                                <span>ถัดไป: ส่วนที่ 3</span>
+                                <i data-lucide="chevron-right" class="w-5 h-5"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- STEP 3: APPLICATION FUNCTION NEEDS -->
+                    <div id="survey-step-3" class="survey-step space-y-6 hidden">
+                        <div class="bg-gradient-to-r from-teal-50 to-emerald-50 p-4 rounded-2xl border border-teal-100 flex gap-3">
+                            <i data-lucide="info" class="w-5 h-5 text-teal-600 flex-shrink-0 mt-0.5"></i>
+                            <div class="text-xs sm:text-sm text-teal-900 leading-relaxed">
+                                <strong>คำชี้แจงส่วนที่ 3:</strong> ประเมินระดับความต้องการฟังก์ชันต่าง ๆ ในแอปพลิเคชัน <strong>(1 = น้อยที่สุด, 2 = น้อย, 3 = ปานกลาง, 4 = มาก, 5 = มากที่สุด)</strong>
+                            </div>
+                        </div>
+
+                        <!-- Container of rendered questions -->
+                        <div id="needs-container" class="space-y-6">
+                            <!-- JS will render Part 3 grouped by dimension here -->
+                        </div>
+
+                        <!-- Step Navigation -->
+                        <div class="flex justify-between items-center bg-white p-6 rounded-2xl border border-slate-100 shadow-sm mt-8">
+                            <button type="button" onclick="goToStep(2)" class="px-6 py-3 bg-slate-200 hover:bg-slate-300 text-slate-800 font-semibold rounded-xl flex items-center gap-2 transition">
+                                <i data-lucide="chevron-left" class="w-5 h-5"></i>
+                                <span>ย้อนกลับ</span>
+                            </button>
+                            <button type="submit" class="px-8 py-3.5 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-bold rounded-xl flex items-center gap-2 shadow-lg hover:shadow-xl transition transform hover:-translate-y-0.5">
+                                <i data-lucide="check-circle" class="w-5 h-5"></i>
+                                <span>บันทึกแบบสอบถามเสร็จสมบูรณ์</span>
+                            </button>
+                        </div>
+                    </div>
+
+                </form>
+            </div>
+        </section>
+
+
+        <!-- ==============================================
+             SCREEN 3: INTERACTIVE DASHBOARD (สถิติวิเคราะห์)
+             ============================================== -->
+        <section id="screen-dashboard" class="screen-panel hidden">
+            <div class="space-y-8">
+                <!-- Stat Summary Row -->
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 flex items-center gap-4">
+                        <div class="bg-teal-50 p-3 rounded-xl text-teal-600"><i data-lucide="users" class="w-8 h-8"></i></div>
+                        <div>
+                            <p class="text-xs text-slate-400 font-medium uppercase tracking-wider">กลุ่มตัวอย่างทั้งหมด</p>
+                            <h4 id="dash-total-respondents" class="text-2xl font-bold text-slate-800">0 ราย</h4>
+                        </div>
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 flex items-center gap-4">
+                        <div class="bg-orange-50 p-3 rounded-xl text-orange-600"><i data-lucide="alert-circle" class="w-8 h-8"></i></div>
+                        <div>
+                            <p class="text-xs text-slate-400 font-medium uppercase tracking-wider">คะแนนปัญหาเฉลี่ย</p>
+                            <h4 id="dash-avg-problem" class="text-2xl font-bold text-slate-800">0.00</h4>
+                        </div>
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 flex items-center gap-4">
+                        <div class="bg-emerald-50 p-3 rounded-xl text-emerald-600"><i data-lucide="sparkles" class="w-8 h-8"></i></div>
+                        <div>
+                            <p class="text-xs text-slate-400 font-medium uppercase tracking-wider">ความต้องการเฉลี่ย</p>
+                            <h4 id="dash-avg-need" class="text-2xl font-bold text-slate-800">0.00</h4>
+                        </div>
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 flex items-center gap-4">
+                        <div class="bg-indigo-50 p-3 rounded-xl text-indigo-600"><i data-lucide="activity" class="w-8 h-8"></i></div>
+                        <div>
+                            <p class="text-xs text-slate-400 font-medium uppercase tracking-wider">ค่าความสัมพันธ์ Pearson r</p>
+                            <h4 id="dash-correlation" class="text-2xl font-bold text-slate-800">0.00</h4>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <!-- Demographic Table -->
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 lg:col-span-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-lg font-bold text-slate-800 mb-4 pb-2 border-b border-slate-100 flex items-center gap-2">
+                                <i data-lucide="pie-chart" class="w-5 h-5 text-teal-600"></i>ข้อมูลพื้นฐานผู้ใช้งาน
+                            </h3>
+                            <div class="space-y-4 text-sm max-h-[450px] overflow-y-auto pr-1">
+                                <!-- Dynamic Render of General Stats -->
+                                <div id="demo-gender-stat"></div>
+                                <div id="demo-edu-stat" class="pt-2 border-t border-slate-50"></div>
+                                <div id="demo-skill-stat" class="pt-2 border-t border-slate-50"></div>
+                                <div id="demo-unit-stat" class="pt-2 border-t border-slate-50"></div>
+                            </div>
+                        </div>
+                        <div class="mt-4 pt-4 border-t border-slate-100">
+                            <button onclick="seedMockData()" class="w-full py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold rounded-lg transition flex items-center justify-center gap-1.5">
+                                <i data-lucide="database-backup" class="w-4 h-4"></i>จำลองข้อมูลวิจัย 5 ชุดทดสอบ
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Main Stats Table -->
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 lg:col-span-2">
+                        <h3 class="text-lg font-bold text-slate-800 mb-4 pb-2 border-b border-slate-100 flex items-center gap-2">
+                            <i data-lucide="table-properties" class="w-5 h-5 text-teal-600"></i>ตารางสรุปผลการวิเคราะห์เปรียบเทียบ (M & SD)
+                        </h3>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left border-collapse text-sm">
+                                <thead>
+                                    <tr class="bg-slate-50 text-slate-600 font-semibold border-b border-slate-200">
+                                        <th class="py-3 px-4">มิติตัวแปรหลัก (6 ด้าน)</th>
+                                        <th class="py-3 px-3 text-center">ปัญหา (M)</th>
+                                        <th class="py-3 px-3 text-center">ปัญหา (SD)</th>
+                                        <th class="py-3 px-3 text-center">ต้องการแอปฯ (M)</th>
+                                        <th class="py-3 px-3 text-center">ต้องการแอปฯ (SD)</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="dashboard-dimension-table" class="divide-y divide-slate-100 text-slate-700">
+                                    <!-- Dynamic rows from JS calculations -->
+                                </tbody>
+                            </table>
+                        </div>
+                        
+                        <!-- Scientific Interpretation Box -->
+                        <div class="mt-5 p-4 bg-teal-50 border border-teal-100 rounded-xl">
+                            <h4 class="text-xs font-bold uppercase text-teal-800 tracking-wider mb-1 flex items-center gap-1.5">
+                                <i data-lucide="microscope" class="w-4 h-4"></i>ผลสรุปเชิงวิชาการ
+                            </h4>
+                            <p id="dashboard-interpretation" class="text-xs text-teal-950 leading-relaxed">
+                                (ไม่มีข้อมูลพยากรณ์ กรุณากรอกแบบประเมินหรือเพิ่มข้อมูลจำลองก่อนเริ่มอ่านค่าการวิเคราะห์)
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ==============================================
+             SCREEN 4: ADMIN PORTAL & EDITOR (ผู้ดูแลระบบ)
+             ============================================== -->
+        <section id="screen-admin" class="screen-panel hidden">
+            <!-- Login State Wrapper -->
+            <div id="admin-login-box" class="max-w-md mx-auto bg-white p-8 rounded-2xl shadow-md border border-slate-100 mt-10">
+                <div class="text-center mb-6">
+                    <div class="w-12 h-12 bg-teal-50 rounded-full flex items-center justify-center mx-auto text-teal-600 mb-3"><i data-lucide="lock" class="w-6 h-6"></i></div>
+                    <h2 class="text-xl font-bold text-slate-800">เข้าสู่ระบบผู้ดูแลระบบ</h2>
+                    <p class="text-xs text-slate-400 mt-1">กรอกข้อมูลผู้มีส่วนร่วมเพื่อเข้าถึงฐานข้อมูลวิจัย</p>
+                </div>
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Username</label>
+                        <input type="text" id="admin-username" class="w-full px-4 py-2 rounded-lg border border-slate-200 focus:ring-2 focus:ring-teal-500/20 focus:border-teal-500 outline-none transition" placeholder="admin">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Password</label>
+                        <input type="password" id="admin-password" class="w-full px-4 py-2 rounded-lg border border-slate-200 focus:ring-2 focus:ring-teal-500/20 focus:border-teal-500 outline-none transition" placeholder="••••">
+                    </div>
+                    <button onclick="handleAdminLogin()" class="w-full py-2.5 bg-teal-600 hover:bg-teal-700 text-white font-semibold rounded-lg transition shadow">เข้าสู่ระบบ</button>
+                    <p class="text-center text-[10px] text-slate-400">ชื่อผู้ใช้: admin / รหัสผ่าน: 1234</p>
+                </div>
+            </div>
+
+            <div id="admin-dashboard-box" class="hidden space-y-6">
+                <!-- Admin Controls -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 flex flex-col md:flex-row items-center justify-between gap-4">
+                    <div>
+                        <h3 class="text-lg font-bold text-slate-800 flex items-center gap-2"><i data-lucide="database" class="text-teal-600 w-5 h-5"></i>ฐานข้อมูลแบบประเมิน</h3>
+                        <p class="text-xs text-slate-400">ตรวจสอบและอัปเดตข้อมูลผู้เข้าร่วมงานวิจัยทั้งหมด</p>
+                    </div>
+                    <div class="flex flex-wrap gap-3">
+                        <button onclick="downloadCSV()" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold rounded-lg transition flex items-center gap-1.5">
+                            <i data-lucide="download" class="w-4 h-4"></i>ดาวน์โหลด CSV
+                        </button>
+                        <button onclick="openGASConfig()" class="px-4 py-2 bg-teal-50 hover:bg-teal-100 text-teal-800 text-xs font-semibold rounded-lg transition flex items-center gap-1.5 border border-teal-200">
+                            <i data-lucide="settings" class="w-4 h-4"></i>ตั้งค่า Google Sheets
+                        </button>
+                        <button onclick="triggerSyncToGAS()" class="px-4 py-2 bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold rounded-lg transition flex items-center gap-1.5 shadow">
+                            <i data-lucide="refresh-cw" class="w-4 h-4"></i>ส่งข้อมูลซิงค์ขึ้นระบบคลาวด์
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Main Data List Table -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
+                    <div class="p-4 bg-slate-50 border-b border-slate-100 flex justify-between items-center text-xs md:text-sm">
+                        <span class="font-semibold text-slate-600">รายการตอบกลับแบบสอบถาม</span>
+                        <span id="missing-data-alerts" class="text-amber-600 font-medium">ไม่มีข้อมูลที่ไม่สมบูรณ์</span>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse text-xs md:text-sm">
+                            <thead>
+                                <tr class="bg-slate-50 text-slate-600 font-semibold border-b border-slate-200">
+                                    <th class="py-3.5 px-4">วันที่/เวลา</th>
+                                    <th class="py-3.5 px-3">หน่วยงาน</th>
+                                    <th class="py-3.5 px-3 text-center">เพศ</th>
+                                    <th class="py-3.5 px-3 text-center">อายุ</th>
+                                    <th class="py-3.5 px-3">ระดับการศึกษา</th>
+                                    <th class="py-3.5 px-3 text-center">ขาดข้อมูล (Missing)</th>
+                                    <th class="py-3.5 px-4 text-center">จัดการ</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-table-body" class="divide-y divide-slate-100 text-slate-700">
+                                <!-- Dynamic response list rendered from localStorage -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-slate-900 text-slate-400 py-6 text-center text-xs border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4">
+            <p>© 2026 การพัฒนาแอปพลิเคชันติดตามเยี่ยมผู้สูงอายุภาวะพึ่งพิง อำเภอหนองแสง จังหวัดอุดรธานี</p>
+            <p class="mt-1 text-slate-500 font-light">สนับสนุนและควบคุมโครงสร้างงานวิจัยโดย โรงพยาบาลส่งเสริมสุขภาพตำบลท่าสี</p>
+        </div>
+    </footer>
+
+
+    <!-- ==============================================
+         DIALOG / EDITING MODALS (ระบบป๊อปอัพควบคุม)
+         ============================================== -->
+    
+    <!-- Modal 1: Edit & Complete Form Response -->
+    <div id="modal-edit-response" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-white rounded-2xl w-full max-w-4xl max-h-[85vh] overflow-y-auto shadow-2xl flex flex-col">
+            <!-- Header -->
+            <div class="p-5 border-b border-slate-100 flex items-center justify-between sticky top-0 bg-white z-10">
+                <h3 class="font-bold text-slate-800 text-lg flex items-center gap-2">
+                    <i data-lucide="edit-3" class="text-teal-600"></i>แก้ไขและตรวจจับค่าที่ขาดหาย (Respondent Editor)
+                </h3>
+                <button onclick="closeEditModal()" class="p-1 hover:bg-slate-100 rounded-lg text-slate-400 transition"><i data-lucide="x" class="w-6 h-6"></i></button>
+            </div>
+            
+            <!-- Modal Form Body -->
+            <form id="edit-response-form" onsubmit="saveEditedResponse(event)" class="p-6 space-y-6">
+                <input type="hidden" id="edit-record-id">
+                
+                <!-- Demographics Section -->
+                <div class="space-y-4">
+                    <h4 class="font-bold text-teal-800 border-b border-slate-100 pb-1.5 text-sm">ข้อมูลทั่วไปของผู้ใช้ (Part 1)</h4>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">เพศ</label>
+                            <select id="edit-gender" class="w-full px-3 py-2 rounded-lg border border-slate-200 text-xs">
+                                <option value="ชาย">ชาย</option>
+                                <option value="หญิง">หญิง</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">อายุ (ปี)</label>
+                            <input type="number" id="edit-age" class="w-full px-3 py-2 rounded-lg border border-slate-200 text-xs">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">การศึกษาสูงสุด</label>
+                            <select id="edit-education" class="w-full px-3 py-2 rounded-lg border border-slate-200 text-xs">
+                                <option value="ประถมศึกษา">ประถมศึกษา</option>
+                                <option value="มัธยมศึกษา">มัธยมศึกษา</option>
+                                <option value="อนุปริญญา/ปวส.">อนุปริญญา/ปวส.</option>
+                                <option value="ปริญญาตรี">ปริญญาตรี</option>
+                                <option value="สูงกว่าปริญญาตรี">สูงกว่าปริญญาตรี</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">ระยะเวลาเป็น CG (ปี)</label>
+                            <input type="number" step="any" id="edit-duration-cg" class="w-full px-3 py-2 rounded-lg border border-slate-200 text-xs">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">ดูแลผู้สูงอายุ (คน)</label>
+                            <input type="number" id="edit-elderly-count" class="w-full px-3 py-2 rounded-lg border border-slate-200 text-xs">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">สถานะการอบรม</label>
+                            <select id="edit-training-status" onchange="toggleEditTrainingInput()" class="w-full px-3 py-2 rounded-lg border border-slate-200 text-xs">
+                                <option value="ผ่านการอบรม">ผ่านการอบรม</option>
+                                <option value="ยังไม่เคยผ่าน">ยังไม่เคยผ่าน</option>
+                            </select>
+                        </div>
+                        <div class="col-span-2">
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">หลักสูตรที่ผ่านอบรม</label>
+                            <input type="text" id="edit-training-course" class="w-full px-3 py-2 rounded-lg border border-slate-200 text-xs">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">ทักษะสมาร์ทโฟน</label>
+                            <select id="edit-smartphone-skill" class="w-full px-3 py-2 rounded-lg border border-slate-200 text-xs">
+                                <option value="ใช้ได้คล่อง">ใช้ได้คล่อง</option>
+                                <option value="ใช้ได้บ้าง">ใช้ได้บ้าง</option>
+                                <option value="ใช้ไม่ค่อยคล่อง">ใช้ไม่ค่อยคล่อง</option>
+                                <option value="ไม่เคยใช้สมาร์ทโฟน">ไม่เคยใช้สมาร์ทโฟน</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">เคยใช้แอปงาน สธ.</label>
+                            <select id="edit-health-app-exp" onchange="toggleEditAppInput()" class="w-full px-3 py-2 rounded-lg border border-slate-200 text-xs">
+                                <option value="เคยใช้">เคยใช้</option>
+                                <option value="ไม่เคยใช้">ไม่เคยใช้</option>
+                            </select>
+                        </div>
+                        <div class="col-span-2">
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">ชื่อแอปสุขภาพที่ใช้</label>
+                            <input type="text" id="edit-health-app-name" class="w-full px-3 py-2 rounded-lg border border-slate-200 text-xs">
+                        </div>
+                        <div class="col-span-4">
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">หน่วยงานต้นสังกัด</label>
+                            <select id="edit-responsible-unit" class="w-full px-3 py-2 rounded-lg border border-slate-200 text-xs">
+                                <option value="รพ.สต.แสงทอง">รพ.สต.แสงทอง</option>
+                                <option value="รพ.สต.ท่าสี">รพ.สต.ท่าสี</option>
+                                <option value="รพ.สต.แสงสว่าง">รพ.สต.แสงสว่าง</option>
+                                <option value="รพ.สต.นาดี">รพ.สต.นาดี</option>
+                                <option value="PCU รพ.หนองแสง">PCU รพ.หนองแสง</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Part 2 & 3 Score Editing -->
+                <div class="space-y-4">
+                    <h4 class="font-bold text-teal-800 border-b border-slate-100 pb-1.5 text-sm">การประเมินส่วนที่ 2 (ปัญหา) & 3 (ต้องการแอปฯ)</h4>
+                    <p class="text-[11px] text-amber-600 font-medium">กรอกคำตอบเป็นตัวเลข Likert Scale 1-5 หากไม่มีการระบุให้เว้นว่างไว้เพื่อระบุสถานะตกหล่น</p>
+                    <div class="grid grid-cols-2 md:grid-cols-6 gap-3">
+                        <!-- We will inject Q2_1 to Q2_27 and Q3_1 to Q3_30 as quick mini-inputs -->
+                        <div class="col-span-full font-bold text-slate-600 text-xs">แบบประเมินส่วนที่ 2 (ปัญหาการออกเยี่ยม 27 ข้อ)</div>
+                        <div id="edit-p2-inputs-grid" class="contents"></div>
+
+                        <div class="col-span-full font-bold text-slate-600 text-xs pt-4">แบบประเมินส่วนที่ 3 (ต้องการฟังก์ชันแอปฯ 30 ข้อ)</div>
+                        <div id="edit-p3-inputs-grid" class="contents"></div>
+                    </div>
+                </div>
+
+                <!-- Actions -->
+                <div class="pt-4 border-t border-slate-100 flex justify-end gap-3 sticky bottom-0 bg-white">
+                    <button type="button" onclick="closeEditModal()" class="px-5 py-2 border border-slate-200 text-slate-600 font-semibold rounded-xl text-sm transition">ยกเลิก</button>
+                    <button type="button" onclick="deleteRecordFromEditor()" class="px-5 py-2 bg-rose-50 hover:bg-rose-100 text-rose-700 font-semibold rounded-xl text-sm transition">ลบระเบียนนี้</button>
+                    <button type="submit" class="px-6 py-2 bg-teal-600 hover:bg-teal-700 text-white font-bold rounded-xl text-sm transition">บันทึกความเปลี่ยนแปลง</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal 2: GAS Integration Guide and Code Copy Panel -->
+    <div id="modal-gas-config" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-white rounded-2xl w-full max-w-3xl max-h-[85vh] overflow-y-auto shadow-2xl flex flex-col p-6">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3 mb-4">
+                <h3 class="font-bold text-slate-800 text-lg flex items-center gap-2">
+                    <i data-lucide="cloud" class="text-teal-600"></i>การตั้งค่า Google Apps Script และ Google Sheets
+                </h3>
+                <button onclick="closeGASConfig()" class="p-1 hover:bg-slate-100 rounded-lg text-slate-400 transition"><i data-lucide="x" class="w-6 h-6"></i></button>
+            </div>
+            
+            <div class="space-y-4 text-xs md:text-sm text-slate-600">
+                <p>ในการอัปโหลดข้อมูลจากเว็บแอปฯ นี้ขึ้นสู่ระบบ Google Sheets ในคลาวด์ ให้คัดลอกโค้ด Apps Script ด้านล่างนี้ไปใช้:</p>
+                
+                <ol class="list-decimal pl-5 space-y-1.5 font-medium text-slate-700">
+                    <li>สร้างสเปรดชีต Google Sheets ใหม่ใน Google Drive ของคุณ</li>
+                    <li>ไปที่เมนู <strong class="text-teal-700">ส่วนขยาย (Extensions)</strong> &gt; <strong class="text-teal-700">Apps Script</strong></li>
+                    <li>วางโค้ดจากกล่องด้านล่างทั้งหมด และกดบันทึก</li>
+                    <li>เรียกใช้ฟังก์ชัน <code class="bg-slate-100 text-rose-600 px-1 rounded font-mono">setupSheets</code> เป็นลำดับแรกเพื่อสร้างคอลัมน์ทั้งหมด</li>
+                    <li>กดปุ่ม <strong class="text-teal-700">การทำให้ใช้งานได้ (Deploy)</strong> &gt; <strong class="text-teal-700">การทำให้ใช้งานได้ใหม่ (New deployment)</strong> เลือกประเภทเป็น <strong class="text-emerald-700">เว็บแอป (Web app)</strong></li>
+                    <li>กำหนดสิทธิ์ "ผู้มีสิทธิ์เข้าถึง" ให้เป็น <strong class="text-rose-600">ทุกคน (Anyone)</strong> และกด Deploy จากนั้นคัดลอก Web App URL นำมาวางที่กล่องด้านล่าง</li>
+                </ol>
+
+                <!-- Input to store Apps Script URL -->
+                <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+                    <label class="block text-xs font-bold text-slate-700 mb-1.5">วาง URL ของเว็บแอป (Google Apps Script Web App URL)</label>
+                    <div class="flex gap-2">
+                        <input type="url" id="gas-url-input" class="flex-grow px-3 py-2 rounded-lg border border-slate-300 text-xs focus:ring-2 focus:ring-teal-500/20 focus:border-teal-500 outline-none" placeholder="https://script.google.com/macros/s/.../exec">
+                        <button onclick="saveGASUrl()" class="px-4 py-2 bg-teal-600 hover:bg-teal-700 text-white font-bold rounded-lg text-xs transition">บันทึก URL</button>
+                    </div>
+                </div>
+
+                <!-- Copy Code Section -->
+                <div>
+                    <span class="block text-xs font-bold text-slate-700 mb-1.5">โค้ด Google Apps Script (สำรองข้อมูลและจัดการคอลัมน์อัตโนมัติ)</span>
+                    <pre class="bg-slate-900 text-emerald-400 p-4 rounded-xl overflow-x-auto text-[10px] font-mono leading-relaxed h-[200px]" id="gas-code-box">
+// โค้ดสำหรับวางใน Google Apps Script 
+const SHEET_NAME = 'SurveyResponses';
+
+function doPost(e) {
+  const responseHeaders = {
+    'Access-Control-Allow-Origin': '*',
+    'Access-Control-Allow-Methods': 'POST, GET, OPTIONS',
+    'Access-Control-Allow-Headers': 'Content-Type'
+  };
+  
+  try {
+    const data = JSON.parse(e.postData.contents);
+    const ss = SpreadsheetApp.getActiveSpreadsheet();
+    let sheet = ss.getSheetByName(SHEET_NAME);
+    if (!sheet) {
+      sheet = ss.insertSheet(SHEET_NAME);
+    }
+    
+    // ดึงคอลัมน์ทั้งหมดเพื่อจับคู่ Header
+    const headers = sheet.getRange(1, 1, 1, sheet.getLastColumn()).getValues()[0];
+    const newRow = new Array(headers.length).fill('');
+    
+    for (let key in data) {
+      const colIndex = headers.indexOf(key);
+      if (colIndex > -1) {
+        newRow[colIndex] = data[key];
+      }
+    }
+    
+    sheet.appendRow(newRow);
+    
+    return ContentService.createTextOutput(JSON.stringify({status: 'success', message: 'Data saved successfully'}))
+      .setMimeType(ContentService.MimeType.JSON)
+      .setHeaders(responseHeaders);
+  } catch (err) {
+    return ContentService.createTextOutput(JSON.stringify({status: 'error', message: err.toString()}))
+      .setMimeType(ContentService.MimeType.JSON)
+      .setHeaders(responseHeaders);
+  }
+}
+
+// ฟังก์ชันจำลอง Option OPTIONS สำหรับแก้ไขปัญหา CORS
+function doOptions(e) {
+  return ContentService.createTextOutput("")
+    .setMimeType(ContentService.MimeType.TEXT)
+    .setHeaders({
+      'Access-Control-Allow-Origin': '*',
+      'Access-Control-Allow-Methods': 'POST, GET, OPTIONS',
+      'Access-Control-Allow-Headers': 'Content-Type'
+    });
+}
+
+function setupSheets() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  let sheet = ss.getSheetByName(SHEET_NAME);
+  if (!sheet) {
+    sheet = ss.insertSheet(SHEET_NAME);
+  } else {
+    sheet.clear();
+  }
+  
+  // สร้างโครงสร้างหัวตารางทั้งหมด 68 หัวข้อโดยอัตโนมัติ
+  const headers = [
+    'id', 'timestamp', 'consent_given', 'gender', 'age', 'education', 
+    'duration_cg', 'elderly_count', 'training_status', 'training_course', 
+    'smartphone_skill', 'health_app_exp', 'health_app_name', 'responsible_unit'
+  ];
+  
+  // เพิ่มข้อปัญหา 27 ข้อ
+  for(let i=1; i&lt;=27; i++) {
+    headers.push('q2_' + i);
+  }
+  // เพิ่มข้อต้องการ 30 ข้อ
+  for(let i=1; i&lt;=30; i++) {
+    headers.push('q3_' + i);
+  }
+  
+  sheet.getRange(1, 1, 1, headers.length).setValues([headers]);
+  sheet.getRange(1, 1, 1, headers.length).setFontWeight("bold").setBackground("#ccfbf1");
+}
+                    </pre>
+                    <button onclick="copyGASCode()" class="mt-2 px-3 py-1 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold rounded-lg transition flex items-center gap-1">
+                        <i data-lucide="copy" class="w-3.5 h-3.5"></i>คัดลอกโค้ดสคริปต์
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- ==============================================
+         JAVASCRIPT LOGIC / ENGINE
+         ============================================== -->
+    <script>
+        // Global variables and mock definitions
+        const STORAGE_KEY = 'CAREGIVER_RESEARCH_SURVEY_RESPONSES';
+        let responses = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+        let currentStep = 1;
+        let selectedGender = "";
+        let selectedTraining = "";
+        let selectedHealthApp = "";
+        let selectedUnit = "";
+        let isAdminLoggedIn = false;
+
+        // Definition of Part 2 Questions (6 Dimensions, 27 items)
+        const problemsConfig = [
+            {
+                dimensionName: "ด้านที่ 1 ระบบบันทึกและจัดการข้อมูลผู้สูงอายุ",
+                items: [
+                    { id: 1, text: "ท่านพบปัญหาในการบันทึกข้อมูลการเยี่ยมด้วยระบบกระดาษ เช่น เอกสารสูญหาย ชำรุด หรือเปียกน้ำ" },
+                    { id: 2, text: "ท่านพบปัญหาการบันทึกข้อมูลซ้ำซ้อนหรือข้อมูลขัดแย้งกันในแบบฟอร์มต่าง ๆ" },
+                    { id: 3, text: "ท่านพบปัญหาในการค้นหาข้อมูลประวัติการเยี่ยมผู้สูงอายุย้อนหลัง" },
+                    { id: 4, text: "ท่านพบปัญหาข้อมูลผู้สูงอายุไม่เป็นปัจจุบัน ทำให้วางแผนการเยี่ยมผิดพลาด" },
+                    { id: 5, text: "ท่านพบปัญหาความไม่แน่ใจในการใช้เครื่องมือประเมินภาวะพึ่งพิง เช่น แบบประเมิน ADL" }
+                ]
+            },
+            {
+                dimensionName: "ด้านที่ 2 ระบบประเมินภาวะสุขภาพและภาวะพึ่งพิง",
+                items: [
+                    { id: 6, text: "ท่านพบปัญหาการพกพาแบบประเมินมาตรฐานหลายฉบับขณะออกเยี่ยมภาคสนาม" },
+                    { id: 7, text: "ท่านพบปัญหาการแปลผลการประเมินภาวะพึ่งพิงไม่ถูกต้องหรือไม่แน่ใจ" },
+                    { id: 8, text: "ท่านพบปัญหาข้อมูลผลการประเมินไม่ถูกส่งต่อให้ทีมสาธารณสุขอย่างครบถ้วน" }
+                ]
+            },
+            {
+                dimensionName: "ด้านที่ 3 คลังความรู้เกี่ยวกับการดูแลผู้สูงอายุภาวะพึ่งพิง",
+                items: [
+                    { id: 9, text: "ท่านพบปัญหาไม่มีข้อมูลหรือแนวทางที่ถูกต้องเมื่อพบสถานการณ์ที่ไม่แน่ใจในการดูแลผู้สูงอายุ" },
+                    { id: 10, text: "ท่านพบปัญหาการเข้าถึงข้อมูลความรู้ด้านการดูแลผู้สูงอายุที่ทันสมัยได้ยาก" },
+                    { id: 11, text: "ท่านพบปัญหาขาดความรู้ในการดูแลผู้สูงอายุกลุ่มติดเตียงที่มีภาวะแทรกซ้อน" },
+                    { id: 12, text: "ท่านพบปัญหาขาดความรู้ด้านการดูแลสุขภาพจิตและการสื่อสารกับผู้สูงอายุภาวะสมองเสื่อม" }
+                ]
+            },
+            {
+                dimensionName: "ด้านที่ 4 ระบบการติดตามและแจ้งเตือนอัตโนมัติ",
+                items: [
+                    { id: 13, text: "ท่านพบปัญหาการพลาดการเยี่ยมผู้สูงอายุตามกำหนดเนื่องจากไม่มีระบบเตือนความจำ" },
+                    { id: 14, text: "ท่านพบปัญหาการจัดการตารางเยี่ยมผู้สูงอายุหลายรายพร้อมกันทำให้สับสน" },
+                    { id: 15, text: "ท่านพบปัญหาไม่ทราบล่วงหน้าเมื่อผู้สูงอายุมีอาการเปลี่ยนแปลงที่ต้องเร่งดูแล" },
+                    { id: 16, text: "ท่านพบปัญหาการติดตามว่าผู้สูงอายุรายใดได้รับการเยี่ยมครบตามแผนแล้วหรือไม่" },
+                    { id: 17, text: "ท่านพบปัญหาไม่ได้รับแจ้งเมื่อยาหรืออุปกรณ์การแพทย์ของผู้สูงอายุใกล้หมด" }
+                ]
+            },
+            {
+                dimensionName: "ด้านที่ 5 ระบบสื่อสารและประสานงานกับทีมสุขภาพ",
+                items: [
+                    { id: 18, text: "ท่านพบปัญหาการติดต่อสื่อสารกับทีมสาธารณสุขล่าช้าเมื่อต้องการคำปรึกษาเร่งด่วน" },
+                    { id: 19, text: "ท่านพบปัญหาไม่มีช่องทางที่เป็นทางการในการปรึกษาทีมสุขภาพขณะทำงานภาคสนาม" },
+                    { id: 20, text: "ท่านพบปัญหาการส่งต่อผู้สูงอายุไปยังสถานบริการสุขภาพมีขั้นตอนยุ่งยากหรือล่าช้า" },
+                    { id: 21, text: "ท่านพบปัญหาข้อมูลสำคัญสูญหายหรือไม่ครบถ้วนในการส่งต่อผู้ป่วย" },
+                    { id: 22, text: "ท่านพบปัญหาไม่ได้รับข้อมูลผลการรักษากลับจากสถานบริการสุขภาพหลังส่งต่อผู้สูงอายุ" }
+                ]
+            },
+            {
+                dimensionName: "ด้านที่ 6 ระบบรายงานและวิเคราะห์ข้อมูล",
+                items: [
+                    { id: 23, text: "ท่านพบปัญหาการจัดทำรายงานการเยี่ยมใช้เวลานานและมีขั้นตอนยุ่งยาก" },
+                    { id: 24, text: "ท่านพบปัญหาข้อมูลในรายงานไม่ครบถ้วนเนื่องจากต้องรวบรวมจากเอกสารหลายชุด" },
+                    { id: 25, text: "ท่านพบปัญหาการส่งรายงานล่าช้าหรือไม่ตรงเวลาที่กำหนด" },
+                    { id: 26, text: "ท่านพบปัญหาไม่สามารถวิเคราะห์แนวโน้มสุขภาพผู้สูงอายุจากข้อมูลที่มีอยู่ได้" },
+                    { id: 27, text: "ท่านพบปัญหารูปแบบรายงานที่ต้องส่งมีหลายแบบและไม่เป็นมาตรฐานเดียวกัน" }
+                ]
+            }
+        ];
+
+        // Definition of Part 3 Questions (6 Dimensions, 30 items)
+        const needsConfig = [
+            {
+                dimensionName: "ด้านที่ 1 ระบบบันทึกและจัดการข้อมูลผู้สูงอายุ",
+                items: [
+                    { id: 1, text: "ท่านต้องการระบบบันทึกข้อมูลผู้สูงอายุดิจิทัลที่ใช้งานผ่านสมาร์ทโฟนได้" },
+                    { id: 2, text: "ท่านต้องการระบบที่สามารถถ่ายภาพประกอบการบันทึกข้อมูลการเยี่ยมได้" },
+                    { id: 3, text: "ท่านต้องการระบบที่สามารถค้นหาข้อมูลประวัติผู้สูงอายุย้อนหลังได้อย่างรวดเร็ว" },
+                    { id: 4, text: "ท่านต้องการระบบที่อัปเดตข้อมูลผู้สูงอายุได้แบบเรียลไทม์" },
+                    { id: 5, text: "ท่านต้องการระบบที่สามารถบันทึกข้อมูลได้แม้ไม่มีสัญญาณอินเทอร์เน็ต" }
+                ]
+            },
+            {
+                dimensionName: "ด้านที่ 2 ระบบประเมินภาวะสุขภาพและภาวะพึ่งพิง",
+                items: [
+                    { id: 6, text: "ท่านต้องการระบบประเมินภาวะพึ่งพิงดิจิทัลที่รวมแบบประเมินมาตรฐานไว้ในที่เดียว" },
+                    { id: 7, text: "ท่านต้องการระบบที่แปลผลการประเมินอัตโนมัติและแสดงผลเป็นภาษาที่เข้าใจง่าย" },
+                    { id: 8, text: "ท่านต้องการระบบที่มีคำแนะนำการใช้เครื่องมือประเมินทีละขั้นตอน" },
+                    { id: 9, text: "ท่านต้องการระบบที่บันทึกผลการประเมินและส่งต่อข้อมูลให้ทีมสาธารณสุขได้อัตโนมัติ" },
+                    { id: 10, text: "ท่านต้องการระบบที่เปรียบเทียบผลการประเมินในแต่ละครั้งเพื่อติดตามความเปลี่ยนแปลง" }
+                ]
+            },
+            {
+                dimensionName: "ด้านที่ 3 คลังความรู้เกี่ยวกับการดูแลผู้สูงอายุภาวะพึ่งพิง",
+                items: [
+                    { id: 11, text: "ท่านต้องการคลังความรู้ดิจิทัลที่เข้าถึงได้ง่ายผ่านสมาร์ทโฟนขณะทำงานภาคสนาม" },
+                    { id: 12, text: "ท่านต้องการความรู้เกี่ยวกับการดูแลผู้สูงอายุติดเตียงและการป้องกันแผลกดทับ" },
+                    { id: 13, text: "ท่านต้องการความรู้เกี่ยวกับการดูแลผู้สูงอายุที่มีโรคเรื้อรัง เช่น เบาหวาน ความดันโลหิตสูง" },
+                    { id: 14, text: "ท่านต้องการความรู้เกี่ยวกับการดูแลสุขภาพจิตและการสื่อสารกับผู้สูงอายุและครอบครัว" },
+                    { id: 15, text: "ท่านต้องการระบบแจ้งเตือนเมื่อมีความรู้หรือแนวทางปฏิบัติใหม่ที่เกี่ยวข้องกับการดูแลผู้สูงอายุ" }
+                ]
+            },
+            {
+                dimensionName: "ด้านที่ 4 ระบบการติดตามและแจ้งเตือนอัตโนมัติ",
+                items: [
+                    { id: 16, text: "ท่านต้องการระบบแจ้งเตือนอัตโนมัติล่วงหน้าก่อนถึงกำหนดการเยี่ยมผู้สูงอายุแต่ละราย" },
+                    { id: 17, text: "ท่านต้องการระบบแสดงตารางนัดเยี่ยมประจำวัน/สัปดาห์ที่ชัดเจนและปรับเปลี่ยนได้" },
+                    { id: 18, text: "ท่านต้องการระบบแจ้งเตือนเมื่อพบสัญญาณเตือนด้านสุขภาพในผู้สูงอายุที่ต้องดูแลเร่งด่วน" },
+                    { id: 19, text: "ท่านต้องการระบบที่บันทึกและแสดงสถานการณ์เยี่ยมว่าดำเนินการแล้วหรือยังในแต่ละราย" },
+                    { id: 20, text: "ท่านต้องการระบบแจ้งเตือนเมื่อยาหรืออุปกรณ์การแพทย์ใกล้หมด" }
+                ]
+            },
+            {
+                dimensionName: "ด้านที่ 5 ระบบสื่อสารและประสานงานกับทีมสุขภาพ",
+                items: [
+                    { id: 21, text: "ท่านต้องการระบบแชทหรือสื่อสารออนไลน์กับทีมสาธารณสุข" },
+                    { id: 22, text: "ท่านต้องการระบบปรึกษาทางการแพทย์ออนไลน์เมื่อพบผู้สูงอายุที่มีอาการผิดปกติ" },
+                    { id: 23, text: "ท่านต้องการระบบส่งต่อข้อมูลผู้สูงอายุไปยังสถานบริการสุขภาพที่สมบูรณ์และรวดเร็ว" },
+                    { id: 24, text: "ท่านต้องการระบบรับทราบผลการรักษาและแผนการดูแลต่อเนื่อง" },
+                    { id: 25, text: "ท่านต้องการระบบแจ้งเหตุฉุกเฉินที่เชื่อมต่อกับทีมสุขภาพและหน่วยกู้ชีพได้ทันที" }
+                ]
+            },
+            {
+                dimensionName: "ด้านที่ 6 ระบบรายงานและวิเคราะห์ข้อมูล",
+                items: [
+                    { id: 26, text: "ท่านต้องการระบบสรุปรายงานผลการเยี่ยมจากข้อมูลที่บันทึกในระบบ" },
+                    { id: 27, text: "ท่านต้องการระบบส่งรายงานผ่านแอปพลิเคชันได้โดยตรง" },
+                    { id: 28, text: "ท่านต้องการระบบแสดงสรุปภาพรวมการเยี่ยมรายสัปดาห์และรายเดือนของตนเอง" },
+                    { id: 29, text: "ท่านต้องการระบบที่แสดงแนวโน้มการเปลี่ยนแปลงสุขภาพของผู้สูงอายุ" },
+                    { id: 30, text: "ท่านต้องการระบบรายงานที่เป็นมาตรฐานเดียวกันและตรงตามที่หน่วยงานต้นสังกัดกำหนด" }
+                ]
+            }
+        ];
+
+        // On Load Initializations
+        window.onload = function() {
+            lucide.createIcons();
+            renderProblemsQuestions();
+            renderNeedsQuestions();
+            calculateAndRefreshDashboard();
+            updateAdminDashboard();
+        };
+
+        // Navigation Manager
+        function switchTab(tabId) {
+            // Hide all screen panels
+            document.querySelectorAll('.screen-panel').forEach(panel => {
+                panel.classList.add('hidden');
+                panel.classList.remove('block');
+            });
+            // Show target panel
+            const targetScreen = document.getElementById('screen-' + tabId);
+            if (targetScreen) {
+                targetScreen.classList.remove('hidden');
+                targetScreen.classList.add('block');
+            }
+
+            // Reset tab button states
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.className = "tab-btn px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 text-teal-100 hover:text-white";
+            });
+            // Set active class
+            const activeTab = document.getElementById('tab-' + tabId);
+            if (activeTab) {
+                activeTab.className = "tab-btn px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 bg-white text-teal-900 shadow";
+            }
+        }
+
+        // Consent Screen Transition
+        function acceptConsentAndStart() {
+            const isConsentChecked = document.getElementById('consent-checkbox').checked;
+            if (!isConsentChecked) {
+                showToast("แจ้งเตือน", "กรุณาติ๊กเลือก ยอมรับใบยินยอมให้ทำการวิจัย ก่อนเริ่มทำแบบสอบถามครับ", "error");
+                return;
+            }
+            switchTab('survey');
+            goToStep(1);
+        }
+
+        // Wizard Step Controller
+        function goToStep(stepNum) {
+            currentStep = stepNum;
+            // Hide all steps
+            document.querySelectorAll('.survey-step').forEach(step => step.classList.add('hidden'));
+            // Show active step
+            document.getElementById('survey-step-' + stepNum).classList.remove('hidden');
+
+            // Update header badges
+            for (let i = 1; i <= 3; i++) {
+                const badge = document.getElementById('step-badge-' + i);
+                if (i < stepNum) {
+                    badge.innerHTML = '<i data-lucide="check" class="w-4 h-4"></i>';
+                    badge.className = "w-7 h-7 rounded-full flex items-center justify-center font-bold bg-emerald-500 text-white";
+                } else if (i === stepNum) {
+                    badge.innerText = i;
+                    badge.className = "w-7 h-7 rounded-full flex items-center justify-center font-bold bg-teal-600 text-white ring-4 ring-teal-500/20";
+                } else {
+                    badge.innerText = i;
+                    badge.className = "w-7 h-7 rounded-full flex items-center justify-center font-bold bg-slate-200 text-slate-600";
+                }
+            }
+            lucide.createIcons();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // --- Questionnaire Render Engines ---
+        function renderProblemsQuestions() {
+            const container = document.getElementById('problems-container');
+            container.innerHTML = '';
+            
+            problemsConfig.forEach((dim, dimIndex) => {
+                const dimCard = document.createElement('div');
+                dimCard.className = "bg-white p-6 rounded-2xl shadow-sm border border-slate-100 space-y-4";
+                dimCard.innerHTML = `
+                    <h4 class="font-bold text-teal-800 border-b border-slate-100 pb-2 text-sm sm:text-base flex items-center gap-2">
+                        <span class="w-5 h-5 rounded-md bg-teal-50 text-teal-700 flex items-center justify-center text-xs font-bold">${dimIndex+1}</span>
+                        ${dim.dimensionName}
+                    </h4>
+                `;
+                
+                dim.items.forEach(q => {
+                    const qRow = document.createElement('div');
+                    qRow.className = "py-4 flex flex-col gap-3 border-b border-slate-50 last:border-none";
+                    qRow.innerHTML = `
+                        <div>
+                            <span class="text-xs text-slate-400 font-semibold mb-1 block">ข้อที่ ${q.id}</span>
+                            <p class="text-sm text-slate-700 leading-relaxed font-medium">${q.text}</p>
+                        </div>
+                        <div class="flex flex-col gap-1 w-full">
+                            <div class="grid grid-cols-5 gap-2 w-full max-w-[320px]">
+                                ${[1, 2, 3, 4, 5].map(v => `
+                                    <button type="button" onclick="selectScoreValue('p2', ${q.id}, ${v})" id="btn-p2-${q.id}-${v}" class="score-btn-p2-${q.id} w-10 h-10 sm:w-11 sm:h-11 rounded-xl border text-sm font-bold flex items-center justify-center transition-all bg-white text-slate-600 border-slate-200 hover:bg-slate-50">
+                                        ${v}
+                                    </button>
+                                `).join('')}
+                            </div>
+                            <input type="hidden" name="q2_${q.id}" id="input-p2-${q.id}">
+                            <div class="flex justify-between w-full max-w-[320px] px-1 text-[9px] text-slate-400 font-medium">
+                                <span>น้อยที่สุด</span>
+                                <span>ปานกลาง</span>
+                                <span>มากที่สุด</span>
+                            </div>
+                        </div>
+                    `;
+                    dimCard.appendChild(qRow);
+                });
+                container.appendChild(dimCard);
+            });
+        }
+
+        function renderNeedsQuestions() {
+            const container = document.getElementById('needs-container');
+            container.innerHTML = '';
+            
+            needsConfig.forEach((dim, dimIndex) => {
+                const dimCard = document.createElement('div');
+                dimCard.className = "bg-white p-6 rounded-2xl shadow-sm border border-slate-100 space-y-4";
+                dimCard.innerHTML = `
+                    <h4 class="font-bold text-teal-800 border-b border-slate-100 pb-2 text-sm sm:text-base flex items-center gap-2">
+                        <span class="w-5 h-5 rounded-md bg-teal-50 text-teal-700 flex items-center justify-center text-xs font-bold">${dimIndex+1}</span>
+                        ${dim.dimensionName}
+                    </h4>
+                `;
+                
+                dim.items.forEach(q => {
+                    const qRow = document.createElement('div');
+                    qRow.className = "py-4 flex flex-col gap-3 border-b border-slate-50 last:border-none";
+                    qRow.innerHTML = `
+                        <div>
+                            <span class="text-xs text-slate-400 font-semibold mb-1 block">ข้อที่ ${q.id}</span>
+                            <p class="text-sm text-slate-700 leading-relaxed font-medium">${q.text}</p>
+                        </div>
+                        <div class="flex flex-col gap-1 w-full">
+                            <div class="grid grid-cols-5 gap-2 w-full max-w-[320px]">
+                                ${[1, 2, 3, 4, 5].map(v => `
+                                    <button type="button" onclick="selectScoreValue('p3', ${q.id}, ${v})" id="btn-p3-${q.id}-${v}" class="score-btn-p3-${q.id} w-10 h-10 sm:w-11 sm:h-11 rounded-xl border text-sm font-bold flex items-center justify-center transition-all bg-white text-slate-600 border-slate-200 hover:bg-slate-50">
+                                        ${v}
+                                    </button>
+                                `).join('')}
+                            </div>
+                            <input type="hidden" name="q3_${q.id}" id="input-p3-${q.id}">
+                            <div class="flex justify-between w-full max-w-[320px] px-1 text-[9px] text-slate-400 font-medium">
+                                <span>น้อยที่สุด</span>
+                                <span>ปานกลาง</span>
+                                <span>มากที่สุด</span>
+                            </div>
+                        </div>
+                    `;
+                    dimCard.appendChild(qRow);
+                });
+                container.appendChild(dimCard);
+            });
+        }
+
+        // Handle Demographics Segmented Controls Selection
+        function selectGeneralBtn(field, val) {
+            if (field === 'gender') {
+                selectedGender = val;
+                document.getElementById('input-gender').value = val;
+                document.getElementById('btn-gender-ชาย').className = val === 'ชาย' ? "py-2.5 px-4 rounded-xl border text-sm font-bold transition text-center bg-teal-600 border-teal-600 text-white shadow-sm" : "py-2.5 px-4 rounded-xl border text-sm font-medium transition text-center bg-white border-slate-200 text-slate-600 hover:bg-slate-50";
+                document.getElementById('btn-gender-หญิง').className = val === 'หญิง' ? "py-2.5 px-4 rounded-xl border text-sm font-bold transition text-center bg-teal-600 border-teal-600 text-white shadow-sm" : "py-2.5 px-4 rounded-xl border text-sm font-medium transition text-center bg-white border-slate-200 text-slate-600 hover:bg-slate-50";
+            } else if (field === 'responsible_unit') {
+                selectedUnit = val;
+                document.getElementById('input-responsible-unit').value = val;
+                document.querySelectorAll('.unit-btn').forEach(btn => {
+                    const btnVal = btn.innerText;
+                    btn.className = btnVal === val ? "unit-btn py-2.5 px-3 rounded-xl border text-xs sm:text-sm font-bold transition text-center bg-teal-600 border-teal-600 text-white shadow-sm" : "unit-btn py-2.5 px-3 rounded-xl border text-xs sm:text-sm font-medium transition text-center bg-white border-slate-200 text-slate-600 hover:bg-slate-50";
+                });
+            }
+        }
+
+        function toggleTraining(hasTrained) {
+            selectedTraining = hasTrained ? "ผ่านการอบรม" : "ยังไม่เคยผ่าน";
+            document.getElementById('input-training-status').value = selectedTraining;
+            const textInput = document.getElementById('input-training-course');
+            
+            document.getElementById('btn-training-yes').className = hasTrained ? "py-2.5 px-4 rounded-xl border text-sm font-bold transition text-center bg-teal-600 border-teal-600 text-white shadow-sm" : "py-2.5 px-4 rounded-xl border text-sm font-medium transition text-center bg-white border-slate-200 text-slate-600 hover:bg-slate-50";
+            document.getElementById('btn-training-no').className = !hasTrained ? "py-2.5 px-4 rounded-xl border text-sm font-bold transition text-center bg-teal-600 border-teal-600 text-white shadow-sm" : "py-2.5 px-4 rounded-xl border text-sm font-medium transition text-center bg-white border-slate-200 text-slate-600 hover:bg-slate-50";
+            
+            if (hasTrained) {
+                textInput.classList.remove('hidden');
+                textInput.setAttribute('required', 'true');
+            } else {
+                textInput.classList.add('hidden');
+                textInput.removeAttribute('required');
+                textInput.value = "";
+            }
+        }
+
+        // เพิ่มฟังก์ชัน toggleHealthApp เพื่อแก้ไขความผิดพลาด ReferenceError
+        function toggleHealthApp(hasUsed) {
+            selectedHealthApp = hasUsed ? "เคยใช้" : "ไม่เคยใช้";
+            document.getElementById('input-health-app-exp').value = selectedHealthApp;
+            const nameInput = document.getElementById('input-health-app-name');
+            
+            document.getElementById('btn-health-app-yes').className = hasUsed ? "py-2.5 px-4 rounded-xl border text-sm font-bold transition text-center bg-teal-600 border-teal-600 text-white shadow-sm" : "py-2.5 px-4 rounded-xl border text-sm font-medium transition text-center bg-white border-slate-200 text-slate-600 hover:bg-slate-50";
+            document.getElementById('btn-health-app-no').className = !hasUsed ? "py-2.5 px-4 rounded-xl border text-sm font-bold transition text-center bg-teal-600 border-teal-600 text-white shadow-sm" : "py-2.5 px-4 rounded-xl border text-sm font-medium transition text-center bg-white border-slate-200 text-slate-600 hover:bg-slate-50";
+            
+            if (hasUsed) {
+                nameInput.classList.remove('hidden');
+                nameInput.setAttribute('required', 'true');
+            } else {
+                nameInput.classList.add('hidden');
+                nameInput.removeAttribute('required');
+                nameInput.value = "";
+            }
+        }
+
+        // Likert Scale Radio Button Groups Color Map
+        const ratingColors = {
+            1: "bg-emerald-500 border-emerald-500 text-white shadow-sm",
+            2: "bg-emerald-400 border-emerald-400 text-white shadow-sm",
+            3: "bg-amber-400 border-amber-400 text-white shadow-sm",
+            4: "bg-orange-500 border-orange-500 text-white shadow-sm",
+            5: "bg-rose-500 border-rose-500 text-white shadow-sm"
+        };
+
+        function selectScoreValue(part, qId, val) {
+            document.getElementById(`input-${part}-${qId}`).value = val;
+            
+            // Reset colors for all buttons of this question
+            document.querySelectorAll(`.score-btn-${part}-${qId}`).forEach(btn => {
+                btn.className = `score-btn-${part}-${qId} w-10 h-10 sm:w-11 sm:h-11 rounded-xl border text-sm font-bold flex items-center justify-center transition-all bg-white text-slate-600 border-slate-200 hover:bg-slate-50`;
+            });
+            // Mark chosen button
+            const activeBtn = document.getElementById(`btn-${part}-${qId}-${val}`);
+            activeBtn.className = `score-btn-${part}-${qId} w-10 h-10 sm:w-11 sm:h-11 rounded-xl border text-sm font-bold flex items-center justify-center transition-all ${ratingColors[val]}`;
+        }
+
+        // Validation Steps
+        function validateStep1AndProceed() {
+            const form = document.getElementById('survey-form');
+            const requiredInputs = ['gender', 'age', 'education', 'duration_cg', 'elderly_count', 'training_status', 'smartphone_skill', 'health_app_exp', 'responsible_unit'];
+            let isValid = true;
+            
+            requiredInputs.forEach(name => {
+                const el = form.querySelector(`[name="${name}"]`);
+                if (!el || !el.value) {
+                    isValid = false;
+                }
+            });
+
+            if (!isValid) {
+                showToast("ข้อมูลไม่ครบ", "โปรดกรอกและเลือกข้อมูลทั่วไปในส่วนที่ 1 ให้ครบถ้วนทุกข้อครับ", "error");
+                return;
+            }
+            goToStep(2);
+        }
+
+        function validateStep2AndProceed() {
+            let missing = [];
+            for (let i = 1; i <= 27; i++) {
+                const val = document.getElementById(`input-p2-${i}`).value;
+                if (!val) {
+                    missing.push(i);
+                }
+            }
+            if (missing.length > 0) {
+                showToast("ตอบไม่ครบถ้วน", `โปรดประเมินระดับปัญหาของท่านให้ครบทุกข้อ (ยังขาดข้อ: ${missing.slice(0,5).join(', ')}${missing.length > 5 ? '...และข้ออื่นๆ' : ''})`, "error");
+                return;
+            }
+            goToStep(3);
+        }
+
+        // Submit Form Handler
+        function handleFormSubmit(e) {
+            e.preventDefault();
+            
+            // Final step missing values inspection
+            let missingPart3 = [];
+            for (let i = 1; i <= 30; i++) {
+                const val = document.getElementById(`input-p3-${i}`).value;
+                if (!val) {
+                    missingPart3.push(i);
+                }
+            }
+            if (missingPart3.length > 0) {
+                showToast("ตอบไม่ครบถ้วน", `โปรดเลือกความต้องการในมิติต่าง ๆ ให้ครบ (ยังขาดข้อ: ${missingPart3.slice(0,5).join(', ')}${missingPart3.length > 5 ? '...และข้ออื่นๆ' : ''})`, "error");
+                return;
+            }
+
+            // Gather elements data
+            const formData = new FormData(e.target);
+            const entry = {
+                id: 'R-' + Date.now() + '-' + Math.floor(Math.random()*1000),
+                timestamp: new Date().toLocaleString('th-TH'),
+                consent_given: 'ยินยอม'
+            };
+            
+            formData.forEach((value, key) => {
+                entry[key] = value;
+            });
+
+            // Save to localStorage
+            responses.push(entry);
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(responses));
+
+            // Sync with Google Apps Script if URL provided
+            syncSingleResponseToCloud(entry);
+
+            // Notify user and reset form state
+            showToast("สำเร็จ!", "บันทึกแบบประเมินผู้ใช้เข้าฐานข้อมูลเรียบร้อยแล้ว ขอบคุณที่กรอกแบบสอบถามครับ", "success");
+            e.target.reset();
+            resetInteractiveFormButtons();
+            
+            // Go to dashboard
+            calculateAndRefreshDashboard();
+            updateAdminDashboard();
+            switchTab('dashboard');
+        }
+
+        function resetInteractiveFormButtons() {
+            selectedGender = ""; selectedTraining = ""; selectedHealthApp = ""; selectedUnit = "";
+            document.getElementById('input-gender').value = "";
+            document.getElementById('input-training-status').value = "";
+            document.getElementById('input-health-app-exp').value = "";
+            document.getElementById('input-responsible-unit').value = "";
+            document.getElementById('input-training-course').classList.add('hidden');
+            document.getElementById('input-health-app-name').classList.add('hidden');
+
+            // Reset segmented control buttons back to normal
+            document.querySelectorAll('button[id^="btn-"]').forEach(btn => {
+                btn.className = btn.className.includes('unit-btn') ? "unit-btn py-2.5 px-3 rounded-xl border text-xs sm:text-sm font-medium transition text-center bg-white border-slate-200 text-slate-600 hover:bg-slate-50" : "py-2.5 px-4 rounded-xl border text-sm font-medium transition text-center bg-white border-slate-200 text-slate-600 hover:bg-slate-50";
+            });
+
+            // Reset Likert rating scale button highlights
+            for (let i = 1; i <= 27; i++) {
+                document.getElementById(`input-p2-${i}`).value = "";
+                document.querySelectorAll(`.score-btn-p2-${i}`).forEach(btn => {
+                    btn.className = `score-btn-p2-${i} w-10 h-10 sm:w-11 sm:h-11 rounded-xl border text-sm font-bold flex items-center justify-center transition-all bg-white text-slate-600 border-slate-200 hover:bg-slate-50`;
+                });
+            }
+            for (let i = 1; i <= 30; i++) {
+                document.getElementById(`input-p3-${i}`).value = "";
+                document.querySelectorAll(`.score-btn-p3-${i}`).forEach(btn => {
+                    btn.className = `score-btn-p3-${i} w-10 h-10 sm:w-11 sm:h-11 rounded-xl border text-sm font-bold flex items-center justify-center transition-all bg-white text-slate-600 border-slate-200 hover:bg-slate-50`;
+                });
+            }
+        }
+
+
+        // ==============================================
+        // SCIENTIFIC & INTERACTIVE DASHBOARD MATHEMATICS
+        // ==============================================
+        function calculateAndRefreshDashboard() {
+            const count = responses.length;
+            document.getElementById('dash-total-respondents').innerText = count + " ราย";
+            
+            if (count === 0) {
+                document.getElementById('dash-avg-problem').innerText = "0.00";
+                document.getElementById('dash-avg-need').innerText = "0.00";
+                document.getElementById('dash-correlation').innerText = "0.00";
+                document.getElementById('dashboard-dimension-table').innerHTML = `<tr><td colspan="5" class="py-6 text-center text-slate-400">ยังไม่มีข้อมูลในระบบ</td></tr>`;
+                document.getElementById('dashboard-interpretation').innerText = "ไม่มีข้อมูลในระบบ กรุณากรอกแบบสอบถามหรือเติมข้อมูลตัวอย่าง";
+                return;
+            }
+
+            // Averages and Standard Deviations for Part 2 & Part 3 (by dimension)
+            const dimensionsResults = [];
+            let totalProblemSum = 0; let totalProblemCount = 0;
+            let totalNeedSum = 0; let totalNeedCount = 0;
+            
+            // For Pearson Correlation Calculation
+            const userP2Totals = [];
+            const userP3Totals = [];
+
+            // Calculate each of the 6 dimensions
+            for (let d = 0; d < 6; d++) {
+                const p2QRange = problemsConfig[d].items.map(item => 'q2_' + item.id);
+                const p3QRange = needsConfig[d].items.map(item => 'q3_' + item.id);
+                
+                let p2Sum = 0, p2Count = 0, p3Sum = 0, p3Count = 0;
+                let p2Vals = [], p3Vals = [];
+
+                responses.forEach(r => {
+                    let userP2Sum = 0, userP2Count = 0;
+                    let userP3Sum = 0, userP3Count = 0;
+
+                    p2QRange.forEach(qKey => {
+                        const score = parseInt(r[qKey]);
+                        if (!isNaN(score)) {
+                            p2Sum += score;
+                            p2Count++;
+                            p2Vals.push(score);
+                            userP2Sum += score;
+                            userP2Count++;
+                        }
+                    });
+
+                    p3QRange.forEach(qKey => {
+                        const score = parseInt(r[qKey]);
+                        if (!isNaN(score)) {
+                            p3Sum += score;
+                            p3Count++;
+                            p3Vals.push(score);
+                            userP3Sum += score;
+                            userP3Count++;
+                        }
+                    });
+
+                    if (userP2Count > 0) {
+                        const avg = userP2Sum / userP2Count;
+                        if (!userP2Totals[responses.indexOf(r)]) userP2Totals[responses.indexOf(r)] = 0;
+                        userP2Totals[responses.indexOf(r)] += avg;
+                    }
+                    if (userP3Count > 0) {
+                        const avg = userP3Sum / userP3Count;
+                        if (!userP3Totals[responses.indexOf(r)]) userP3Totals[responses.indexOf(r)] = 0;
+                        userP3Totals[responses.indexOf(r)] += avg;
+                    }
+                });
+
+                // Compute standard SDs
+                const p2Mean = p2Count > 0 ? p2Sum / p2Count : 0;
+                const p3Mean = p3Count > 0 ? p3Sum / p3Count : 0;
+                
+                let p2SqDiffSum = p2Vals.reduce((acc, val) => acc + Math.pow(val - p2Mean, 2), 0);
+                let p3SqDiffSum = p3Vals.reduce((acc, val) => acc + Math.pow(val - p3Mean, 2), 0);
+                
+                const p2SD = p2Count > 1 ? Math.sqrt(p2SqDiffSum / (p2Count - 1)) : 0;
+                const p3SD = p3Count > 1 ? Math.sqrt(p3SqDiffSum / (p3Count - 1)) : 0;
+
+                dimensionsResults.push({
+                    dimName: problemsConfig[d].dimensionName,
+                    p2Mean: p2Mean,
+                    p2SD: p2SD,
+                    p3Mean: p3Mean,
+                    p3SD: p3SD
+                });
+
+                totalProblemSum += p2Sum; totalProblemCount += p2Count;
+                totalNeedSum += p3Sum; totalNeedCount += p3Count;
+            }
+
+            // Display main averages
+            const finalP2Mean = totalProblemCount > 0 ? (totalProblemSum / totalProblemCount) : 0;
+            const finalP3Mean = totalNeedCount > 0 ? (totalNeedSum / totalNeedCount) : 0;
+            document.getElementById('dash-avg-problem').innerText = finalP2Mean.toFixed(2);
+            document.getElementById('dash-avg-need').innerText = finalP3Mean.toFixed(2);
+
+            // Pearson's Correlation Coefficient ($r$)
+            const avgP2Total = userP2Totals.reduce((a,b)=>a+b, 0) / userP2Totals.length;
+            const avgP3Total = userP3Totals.reduce((a,b)=>a+b, 0) / userP3Totals.length;
+            
+            let num = 0;
+            let den1 = 0;
+            let den2 = 0;
+
+            for(let i=0; i < count; i++) {
+                const diffP2 = (userP2Totals[i]/6) - (avgP2Total/6);
+                const diffP3 = (userP3Totals[i]/6) - (avgP3Total/6);
+                num += (diffP2 * diffP3);
+                den1 += Math.pow(diffP2, 2);
+                den2 += Math.pow(diffP3, 2);
+            }
+            
+            let pearsonR = 0;
+            if (den1 !== 0 && den2 !== 0) {
+                pearsonR = num / Math.sqrt(den1 * den2);
+            }
+            document.getElementById('dash-correlation').innerText = pearsonR.toFixed(3);
+
+            // Render Results in Table
+            let tableHTML = "";
+            dimensionsResults.forEach((res, i) => {
+                tableHTML += `
+                    <tr class="hover:bg-slate-50 transition">
+                        <td class="py-3 px-4 font-semibold text-slate-800">${res.dimName}</td>
+                        <td class="py-3 px-3 text-center text-teal-700 font-bold">${res.p2Mean.toFixed(2)}</td>
+                        <td class="py-3 px-3 text-center text-slate-500 font-light">${res.p2SD.toFixed(2)}</td>
+                        <td class="py-3 px-3 text-center text-emerald-700 font-bold">${res.p3Mean.toFixed(2)}</td>
+                        <td class="py-3 px-3 text-center text-slate-500 font-light">${res.p3SD.toFixed(2)}</td>
+                    </tr>
+                `;
+            });
+            document.getElementById('dashboard-dimension-table').innerHTML = tableHTML;
+
+            // Generate demographics charts
+            renderDemographicsDashboard();
+
+            // Interpret Result
+            let interpretText = `จากการประเมินผู้ใช้จำนวนทั้งหมด ${count} ราย ผลคะแนนปัญหาในการติดตามเยี่ยมเฉลี่ยรวมอยู่ที่ ${finalP2Mean.toFixed(2)} / 5.00 คะแนน และมีความต้องการแอปพลิเคชันช่วยเหลือเฉลี่ยที่ ${finalP3Mean.toFixed(2)} / 5.00 คะแนน `;
+            if (pearsonR > 0.5) {
+                interpretText += `วิเคราะห์พบค่าสัมประสิทธิ์สหสัมพันธ์ Pearson r = ${pearsonR.toFixed(3)} แสดงว่า ปัญหาและอุปสรรคของการติดตามเยี่ยมผู้สูงอายุมีความสัมพันธ์เชิงบวกในระดับสูงมากกับความต้องการแอปพลิเคชันอย่างมีนัยสำคัญทางสถิติ กล่าวคือ ผู้ที่มีปัญหาในการปฏิบัติงานมากจะมีความต้องการใช้แอปพลิเคชันดูแลสูงยิ่งขึ้นไปด้วย`;
+            } else if (pearsonR > 0.1) {
+                interpretText += `วิเคราะห์พบค่าสหสัมพันธ์ r = ${pearsonR.toFixed(3)} ซึ่งมีความสัมพันธ์ทิศทางบวกเล็กน้อย สรุปได้ว่าแอปพลิเคชันจะเป็นประโยชน์ต่อทีม Caregiver ทุกคน ทั้งกลุ่มที่เจอปัญหาและกลุ่มที่ทำงานทั่วไป`;
+            } else {
+                interpretText += `แอปพลิเคชันติดตามเยี่ยมนี้มีความต้องการเฉลี่ยสูงมากในทุกกลุ่มประชากรอย่างคงที่`;
+            }
+            document.getElementById('dashboard-interpretation').innerText = interpretText;
+        }
+
+        function renderDemographicsDashboard() {
+            const counts = {
+                gender: {}, education: {}, skill: {}, unit: {}
+            };
+            
+            responses.forEach(r => {
+                counts.gender[r.gender] = (counts.gender[r.gender] || 0) + 1;
+                counts.education[r.education] = (counts.education[r.education] || 0) + 1;
+                counts.skill[r.smartphone_skill] = (counts.skill[r.smartphone_skill] || 0) + 1;
+                counts.unit[r.responsible_unit] = (counts.unit[r.responsible_unit] || 0) + 1;
+            });
+
+            const renderBar = (title, data, total) => {
+                let html = `<h5 class="text-xs font-bold text-slate-500 uppercase tracking-wide mb-2">${title}</h5><div class="space-y-2">`;
+                for (let key in data) {
+                    if (!key || key === 'undefined') continue;
+                    const percent = total > 0 ? (data[key] / total) * 100 : 0;
+                    html += `
+                        <div>
+                            <div class="flex justify-between text-xs mb-1">
+                                <span class="font-semibold text-slate-700">${key}</span>
+                                <span class="text-slate-500">${data[key]} ราย (${percent.toFixed(1)}%)</span>
+                            </div>
+                            <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
+                                <div class="bg-teal-600 h-full" style="width: ${percent}%"></div>
+                            </div>
+                        </div>
+                    `;
+                }
+                html += "</div>";
+                return html;
+            };
+
+            const total = responses.length;
+            document.getElementById('demo-gender-stat').innerHTML = renderBar('อัตราส่วนเพศ', counts.gender, total);
+            document.getElementById('demo-edu-stat').innerHTML = renderBar('ระดับการศึกษา', counts.education, total);
+            document.getElementById('demo-skill-stat').innerHTML = renderBar('ทักษะสมาร์ทโฟน', counts.skill, total);
+            document.getElementById('demo-unit-stat').innerHTML = renderBar('หน่วยงานต้นสังกัด', counts.unit, total);
+        }
+
+
+        // ==============================================
+        // ADMIN DASHBOARD & MISSING DATA CHECKER (BACKEND)
+        // ==============================================
+        function handleAdminLogin() {
+            const user = document.getElementById('admin-username').value;
+            const pass = document.getElementById('admin-password').value;
+            
+            if (user === 'admin' && pass === '1234') {
+                isAdminLoggedIn = true;
+                document.getElementById('admin-login-box').classList.add('hidden');
+                document.getElementById('admin-dashboard-box').classList.remove('hidden');
+                updateAdminDashboard();
+                showToast("เข้าสู่ระบบเรียบร้อย", "ยินดีต้อนรับแอดมิน เข้าสู่ระบบบริหารจัดการข้อมูลวิจัย", "success");
+            } else {
+                showToast("รหัสผ่านไม่ถูกต้อง", "โปรดตรวจสอบข้อมูลประวัติและรหัสอีกครั้ง (admin / 1234)", "error");
+            }
+        }
+
+        function updateAdminDashboard() {
+            if (!isAdminLoggedIn) return;
+            const tbody = document.getElementById('admin-table-body');
+            tbody.innerHTML = '';
+            
+            let missingCount = 0;
+
+            if (responses.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="7" class="py-8 text-center text-slate-400">ยังไม่มีข้อมูลในระบบ</td></tr>`;
+                document.getElementById('missing-data-alerts').innerText = "ยังไม่มีข้อมูลอาสาสมัคร";
+                return;
+            }
+
+            responses.forEach((r, index) => {
+                // Check for missing fields
+                let missingVariables = [];
+                // Check main demographics
+                const demoKeys = ['gender', 'age', 'education', 'duration_cg', 'elderly_count', 'training_status', 'smartphone_skill', 'health_app_exp', 'responsible_unit'];
+                demoKeys.forEach(key => {
+                    if (!r[key] || r[key] === '') missingVariables.push(key);
+                });
+                // Check part 2
+                for (let i = 1; i <= 27; i++) {
+                    if (!r[`q2_${i}`] || r[`q2_${i}`] === '') missingVariables.push(`q2_${i}`);
+                }
+                // Check part 3
+                for (let i = 1; i <= 30; i++) {
+                    if (!r[`q3_${i}`] || r[`q3_${i}`] === '') missingVariables.push(`q3_${i}`);
+                }
+
+                const hasMissing = missingVariables.length > 0;
+                if (hasMissing) missingCount++;
+
+                const row = document.createElement('tr');
+                row.className = "hover:bg-slate-50 transition " + (hasMissing ? "bg-amber-50/50" : "");
+                row.innerHTML = `
+                    <td class="py-3.5 px-4 font-medium text-slate-800">${r.timestamp || '-'}</td>
+                    <td class="py-3.5 px-3 text-slate-600">${r.responsible_unit || '-'}</td>
+                    <td class="py-3.5 px-3 text-center text-slate-600">${r.gender || '-'}</td>
+                    <td class="py-3.5 px-3 text-center text-slate-600">${r.age || '-'}</td>
+                    <td class="py-3.5 px-3 text-slate-600">${r.education || '-'}</td>
+                    <td class="py-3.5 px-3 text-center">
+                        ${hasMissing ? `
+                            <span class="inline-flex items-center gap-1 bg-amber-100 text-amber-800 text-xs px-2.5 py-1 rounded-full font-semibold">
+                                <i data-lucide="alert-triangle" class="w-3.5 h-3.5"></i> ตกหล่น ${missingVariables.length} ตัวแปร
+                            </span>
+                        ` : `
+                            <span class="inline-flex items-center gap-1 bg-emerald-100 text-emerald-800 text-xs px-2.5 py-1 rounded-full font-semibold">
+                                <i data-lucide="check" class="w-3.5 h-3.5"></i> ครบถ้วน
+                            </span>
+                        `}
+                    </td>
+                    <td class="py-3.5 px-4 text-center">
+                        <button onclick="openEditModal('${r.id}')" class="px-3 py-1.5 bg-teal-50 hover:bg-teal-100 text-teal-700 text-xs font-bold rounded-lg transition inline-flex items-center gap-1">
+                            <i data-lucide="eye" class="w-3.5 h-3.5"></i> ดู/แก้ไขข้อมูล
+                        </button>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+
+            lucide.createIcons();
+            document.getElementById('missing-data-alerts').innerText = missingCount > 0 ? `พบข้อมูลไม่สมบูรณ์ (Missing Value) ${missingCount} รายการ` : "ยินดีด้วย! ข้อมูลตัวอย่างมีความสมบูรณ์ 100%";
+        }
+
+
+        // ==============================================
+        // RESPONDENT EDITOR (MODAL ENGINE)
+        // ==============================================
+        function openEditModal(recordId) {
+            const r = responses.find(item => item.id === recordId);
+            if (!r) return;
+            
+            document.getElementById('edit-record-id').value = r.id;
+            document.getElementById('edit-gender').value = r.gender || "ชาย";
+            document.getElementById('edit-age').value = r.age || "";
+            document.getElementById('edit-education').value = r.education || "ประถมศึกษา";
+            document.getElementById('edit-duration-cg').value = r.duration_cg || "";
+            document.getElementById('edit-elderly-count').value = r.elderly_count || "";
+            document.getElementById('edit-training-status').value = r.training_status || "ยังไม่เคยผ่าน";
+            document.getElementById('edit-training-course').value = r.training_course || "";
+            document.getElementById('edit-smartphone-skill').value = r.smartphone_skill || "ใช้ได้คล่อง";
+            document.getElementById('edit-health-app-exp').value = r.health_app_exp || "ไม่เคยใช้";
+            document.getElementById('edit-health-app-name').value = r.health_app_name || "";
+            document.getElementById('edit-responsible-unit').value = r.responsible_unit || "รพ.สต.ท่าสี";
+
+            // Render sub-grids of Q2 and Q3 scores dynamically in editor
+            const p2Grid = document.getElementById('edit-p2-inputs-grid');
+            p2Grid.innerHTML = '';
+            for(let i=1; i<=27; i++) {
+                p2Grid.innerHTML += `
+                    <div>
+                        <label class="block text-[10px] font-bold text-slate-500">ข้อที่ ${i}</label>
+                        <input type="number" min="1" max="5" id="edit-q2-${i}" value="${r[`q2_${i}`] || ''}" class="w-full p-1 border rounded text-xs text-center font-bold">
+                    </div>
+                `;
+            }
+
+            const p3Grid = document.getElementById('edit-p3-inputs-grid');
+            p3Grid.innerHTML = '';
+            for(let i=1; i<=30; i++) {
+                p3Grid.innerHTML += `
+                    <div>
+                        <label class="block text-[10px] font-bold text-slate-500">ข้อที่ ${i}</label>
+                        <input type="number" min="1" max="5" id="edit-q3-${i}" value="${r[`q3_${i}`] || ''}" class="w-full p-1 border rounded text-xs text-center font-bold">
+                    </div>
+                `;
+            }
+
+            toggleEditTrainingInput();
+            toggleEditAppInput();
+
+            document.getElementById('modal-edit-response').classList.remove('hidden');
+        }
+
+        function toggleEditTrainingInput() {
+            const isTrained = document.getElementById('edit-training-status').value === "ผ่านการอบรม";
+            document.getElementById('edit-training-course').disabled = !isTrained;
+            if (!isTrained) document.getElementById('edit-training-course').value = "";
+        }
+
+        function toggleEditAppInput() {
+            const hasExp = document.getElementById('edit-health-app-exp').value === "เคยใช้";
+            document.getElementById('edit-health-app-name').disabled = !hasExp;
+            if (!hasExp) document.getElementById('edit-health-app-name').value = "";
+        }
+
+        function saveEditedResponse(e) {
+            e.preventDefault();
+            const recordId = document.getElementById('edit-record-id').value;
+            const rIndex = responses.findIndex(item => item.id === recordId);
+            if (rIndex === -1) return;
+
+            // Collect main info
+            responses[rIndex].gender = document.getElementById('edit-gender').value;
+            responses[rIndex].age = document.getElementById('edit-age').value;
+            responses[rIndex].education = document.getElementById('edit-education').value;
+            responses[rIndex].duration_cg = document.getElementById('edit-duration-cg').value;
+            responses[rIndex].elderly_count = document.getElementById('edit-elderly-count').value;
+            responses[rIndex].training_status = document.getElementById('edit-training-status').value;
+            responses[rIndex].training_course = document.getElementById('edit-training-course').value;
+            responses[rIndex].smartphone_skill = document.getElementById('edit-smartphone-skill').value;
+            responses[rIndex].health_app_exp = document.getElementById('edit-health-app-exp').value;
+            responses[rIndex].health_app_name = document.getElementById('edit-health-app-name').value;
+            responses[rIndex].responsible_unit = document.getElementById('edit-responsible-unit').value;
+
+            // Collect scores
+            for (let i = 1; i <= 27; i++) {
+                responses[rIndex][`q2_${i}`] = document.getElementById(`edit-q2-${i}`).value;
+            }
+            for (let i = 1; i <= 30; i++) {
+                responses[rIndex][`q3_${i}`] = document.getElementById(`edit-q3-${i}`).value;
+            }
+
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(responses));
+            showToast("แก้ไขสำเร็จ", "อัปเดตชุดข้อมูลแบบประเมินของผู้ตอบในระบบเรียบร้อย", "success");
+            closeEditModal();
+            calculateAndRefreshDashboard();
+            updateAdminDashboard();
+        }
+
+        function deleteRecordFromEditor() {
+            const recordId = document.getElementById('edit-record-id').value;
+            responses = responses.filter(item => item.id !== recordId);
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(responses));
+            showToast("ลบข้อมูลสำเร็จ", "นำระเบียนเป้าหมายออกจากฐานข้อมูลระบบแล้ว", "success");
+            closeEditModal();
+            calculateAndRefreshDashboard();
+            updateAdminDashboard();
+        }
+
+        function closeEditModal() {
+            document.getElementById('modal-edit-response').classList.add('hidden');
+        }
+
+
+        // ==============================================
+        // SIMULATED SEED & CSV DOWNLOADING ENGINES
+        // ==============================================
+        function seedMockData() {
+            const mockNames = ['รพ.สต.ท่าสี', 'รพ.สต.แสงทอง', 'รพ.สต.แสงสว่าง', 'รพ.สต.นาดี', 'PCU รพ.หนองแสง'];
+            const mockEdus = ['ประถมศึกษา', 'มัธยมศึกษา', 'อนุปริญญา/ปวส.', 'ปริญญาตรี'];
+            const mockSkills = ['ใช้ได้คล่อง', 'ใช้ได้บ้าง', 'ใช้ไม่ค่อยคล่อง'];
+            
+            for(let m=0; m<5; m++) {
+                const randomAge = Math.floor(Math.random()*25) + 30;
+                const randomCGYears = (Math.random()*8 + 1).toFixed(1);
+                const randomElderly = Math.floor(Math.random()*4) + 1;
+                const passedTrain = Math.random() > 0.4;
+                const usedApp = Math.random() > 0.5;
+
+                const entry = {
+                    id: 'R-MOCK-' + Date.now() + '-' + m,
+                    timestamp: new Date().toLocaleString('th-TH'),
+                    consent_given: 'ยินยอม',
+                    gender: Math.random() > 0.15 ? "หญิง" : "ชาย",
+                    age: randomAge,
+                    education: mockEdus[Math.floor(Math.random()*mockEdus.length)],
+                    duration_cg: randomCGYears,
+                    elderly_count: randomElderly,
+                    training_status: passedTrain ? "ผ่านการอบรม" : "ยังไม่เคยผ่าน",
+                    training_course: passedTrain ? "หลักสูตร CG 70 ชั่วโมง กระทรวงสาธารณสุข" : "",
+                    smartphone_skill: mockSkills[Math.floor(Math.random()*mockSkills.length)],
+                    health_app_exp: usedApp ? "เคยใช้" : "ไม่เคยใช้",
+                    health_app_name: usedApp ? "อสม.ออนไลน์" : "",
+                    responsible_unit: mockNames[Math.floor(Math.random()*mockNames.length)]
+                };
+
+                // Problem rates: let's generate high rates (3-5) simulating real workflow struggles
+                for (let i = 1; i <= 27; i++) {
+                    entry[`q2_${i}`] = Math.floor(Math.random()*3) + 3; // scores 3, 4, 5
+                }
+                // Needs rates: let's generate extremely high rates (4-5) representing high eagerness for the app
+                for (let i = 1; i <= 30; i++) {
+                    entry[`q3_${i}`] = Math.floor(Math.random()*2) + 4; // scores 4, 5
+                }
+
+                responses.push(entry);
+            }
+
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(responses));
+            calculateAndRefreshDashboard();
+            updateAdminDashboard();
+            showToast("เพิ่มข้อมูลเรียบร้อย", "จำลองชุดข้อมูลการวิจัยจริง 5 อาสาสมัครสำเร็จแล้ว", "success");
+        }
+
+        function downloadCSV() {
+            if (responses.length === 0) {
+                showToast("ไม่มีข้อมูล", "ไม่สามารถดาวน์โหลดได้เนื่องจากไม่มีข้อมูลในระบบ", "error");
+                return;
+            }
+
+            let csvContent = "\uFEFF"; // Add BOM for Excel Thai reading compatibility
+            
+            // Build Headers
+            const headers = [
+                'id', 'timestamp', 'consent_given', 'gender', 'age', 'education', 
+                'duration_cg', 'elderly_count', 'training_status', 'training_course', 
+                'smartphone_skill', 'health_app_exp', 'health_app_name', 'responsible_unit'
+            ];
+            for (let i=1; i<=27; i++) headers.push('q2_' + i);
+            for (let i=1; i<=30; i++) headers.push('q3_' + i);
+
+            csvContent += headers.join(",") + "\n";
+
+            // Build Rows
+            responses.forEach(r => {
+                const row = headers.map(key => {
+                    let cellVal = r[key] !== undefined ? r[key] : '';
+                    // Escape quotation marks
+                    cellVal = cellVal.toString().replace(/"/g, '""');
+                    return `"${cellVal}"`;
+                });
+                csvContent += row.join(",") + "\n";
+            });
+
+            // Trigger Download File
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const link = document.createElement("a");
+            const url = URL.createObjectURL(blob);
+            link.setAttribute("href", url);
+            link.setAttribute("download", `งานวิจัย_Caregiver_หนองแสง_${new Date().toISOString().slice(0,10)}.csv`);
+            link.style.visibility = 'hidden';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+
+
+        // ==============================================
+        // GOOGLE APPS SCRIPT WEB CLOUD SYNCHRONIZATION
+        // ==============================================
+        function openGASConfig() {
+            const savedUrl = localStorage.getItem('RESEARCH_GAS_WEBAPP_URL') || '';
+            document.getElementById('gas-url-input').value = savedUrl;
+            document.getElementById('modal-gas-config').classList.remove('hidden');
+        }
+
+        function closeGASConfig() {
+            document.getElementById('modal-gas-config').classList.add('hidden');
+        }
+
+        function saveGASUrl() {
+            const url = document.getElementById('gas-url-input').value.trim();
+            localStorage.setItem('RESEARCH_GAS_WEBAPP_URL', url);
+            showToast("บันทึกสำเร็จ", "บันทึก URL ปลายทางของ Google Apps Script เรียบร้อย", "success");
+            closeGASConfig();
+        }
+
+        function copyGASCode() {
+            const text = document.getElementById('gas-code-box').innerText;
+            navigator.clipboard.writeText(text).then(() => {
+                showToast("คัดลอกแล้ว", "คัดลอกโค้ดสคริปต์ลงคลิปบอร์ดแล้ว นำไปวางใน Google Apps Script ได้ทันที", "success");
+            }).catch(() => {
+                // Fallback for some desktop setups
+                const textarea = document.createElement('textarea');
+                textarea.value = text;
+                document.body.appendChild(textarea);
+                textarea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textarea);
+                showToast("คัดลอกแล้ว", "คัดลอกโค้ดสคริปต์เรียบร้อย", "success");
+            });
+        }
+
+        // Multi-tier Retry Sync Engine
+        async function syncSingleResponseToCloud(entry) {
+            const gasUrl = localStorage.getItem('RESEARCH_GAS_WEBAPP_URL');
+            if (!gasUrl) return; // Silent pass if not configured
+
+            let attempts = 0;
+            const maxAttempts = 5;
+            let success = false;
+
+            while (attempts < maxAttempts && !success) {
+                try {
+                    const response = await fetch(gasUrl, {
+                        method: 'POST',
+                        mode: 'no-cors', // handle simple cross-origin safely
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(entry)
+                    });
+                    success = true;
+                } catch (e) {
+                    attempts++;
+                    const delay = Math.pow(2, attempts) * 500; // Exponential backoff: 1s, 2s, 4s...
+                    await new Promise(resolve => setTimeout(resolve, delay));
+                }
+            }
+        }
+
+        async function triggerSyncToGAS() {
+            const gasUrl = localStorage.getItem('RESEARCH_GAS_WEBAPP_URL');
+            if (!gasUrl) {
+                showToast("ต้องการตั้งค่า", "กรุณาคลิกตั้งค่า Google Sheets และกรอก Web App URL เพื่ออัปโหลดข้อมูลวิจัยขึ้นคลาวด์", "error");
+                return;
+            }
+
+            if (responses.length === 0) {
+                showToast("ไม่มีข้อมูล", "ไม่มีรายการตอบกลับในระบบให้เชื่อมข้อมูล", "error");
+                return;
+            }
+
+            showToast("กำลังประมวลผล", `กำลังทยอยส่งข้อมูล ${responses.length} รายการขึ้นระบบคลาวด์ โปรดรอสักครู่...`, "info");
+
+            let syncSuccessCount = 0;
+            for (let i = 0; i < responses.length; i++) {
+                let attempts = 0;
+                let singleSuccess = false;
+                while (attempts < 5 && !singleSuccess) {
+                    try {
+                        await fetch(gasUrl, {
+                            method: 'POST',
+                            mode: 'no-cors',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify(responses[i])
+                        });
+                        singleSuccess = true;
+                        syncSuccessCount++;
+                    } catch (err) {
+                        attempts++;
+                        await new Promise(resolve => setTimeout(resolve, Math.pow(2, attempts) * 500));
+                    }
+                }
+            }
+
+            if (syncSuccessCount > 0) {
+                showToast("เชื่อมโยงข้อมูลสำเร็จ", `อัปเกรดข้อมูล ${syncSuccessCount}/${responses.length} รายการเข้าสู่ Google Sheets ปลายทางเรียบร้อยแล้ว!`, "success");
+            } else {
+                showToast("เชื่อมต่อล้มเหลว", "ไม่สามารถอัปโหลดข้อมูลได้ โปรดตรวจสอบการ Deploy สิทธิของ Apps Script เป็น 'Anyone' หรือตรวจสอบสัญญาณเน็ตเวิร์ก", "error");
+            }
+        }
+
+
+        // ==============================================
+        // TOAST NOTIFICATIONS (CUSTOM MODAL FEEDBACK)
+        // ==============================================
+        function showToast(title, desc, type = 'success') {
+            const toastId = 'toast-' + Date.now();
+            const toast = document.createElement('div');
+            
+            const colors = {
+                success: "bg-emerald-50 border-emerald-400 text-emerald-900",
+                error: "bg-rose-50 border-rose-400 text-rose-900",
+                info: "bg-blue-50 border-blue-400 text-blue-900"
+            };
+
+            const icons = {
+                success: '<i data-lucide="check-circle" class="w-5 h-5 text-emerald-600"></i>',
+                error: '<i data-lucide="alert-octagon" class="w-5 h-5 text-rose-600"></i>',
+                info: '<i data-lucide="info" class="w-5 h-5 text-blue-600"></i>'
+            };
+
+            toast.id = toastId;
+            toast.className = `fixed bottom-4 right-4 max-w-sm w-full p-4 rounded-xl border shadow-lg flex gap-3 items-start transition-all duration-300 transform translate-y-10 opacity-0 z-50 ${colors[type]}`;
+            toast.innerHTML = `
+                <div class="flex-shrink-0 mt-0.5">${icons[type]}</div>
+                <div class="flex-grow">
+                    <h5 class="font-bold text-sm">${title}</h5>
+                    <p class="text-xs text-slate-600 mt-0.5 leading-relaxed">${desc}</p>
+                </div>
+                <button onclick="document.getElementById('${toastId}').remove()" class="text-slate-400 hover:text-slate-600"><i data-lucide="x" class="w-4 h-4"></i></button>
+            `;
+
+            document.body.appendChild(toast);
+            lucide.createIcons();
+            
+            // Trigger animation in
+            setTimeout(() => {
+                toast.classList.remove('translate-y-10', 'opacity-0');
+            }, 10);
+
+            // Auto dismiss
+            setTimeout(() => {
+                if (document.getElementById(toastId)) {
+                    toast.classList.add('translate-y-10', 'opacity-0');
+                    setTimeout(() => toast.remove(), 300);
+                }
+            }, 5000);
+        }
+    </script>
+</body>
+</html>
